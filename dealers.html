@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dealer Locator | Altiga Agri Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile-improvements.css">
+    <style>
+        /* NAVBAR */
+        .navbar { background: #1a472a !important; box-shadow: 0 2px 20px rgba(0,0,0,0.3) !important; padding: 0 !important; position: sticky !important; top: 0 !important; z-index: 1000 !important; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: stretch; min-height: 68px; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: #ffffff !important; padding: 0.75rem 0; }
+        .logo-icon { width: 42px; height: 42px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .logo-main { font-weight: 800; font-size: 1.15rem; color: #ffffff; line-height: 1.2; }
+        .logo-sub { font-size: 0.72rem; color: rgba(255,255,255,0.75); font-weight: 400; }
+        .nav-menu { display: flex; list-style: none; gap: 0; align-items: stretch; margin: 0; padding: 0; }
+        .nav-menu > li { display: flex; align-items: stretch; }
+        .nav-menu > li > a { display: flex; align-items: center; padding: 0 1.25rem; text-decoration: none; color: rgba(255,255,255,0.85) !important; font-weight: 500; font-size: 0.92rem; letter-spacing: 0.01em; transition: all 0.2s ease; border-bottom: 3px solid transparent; white-space: nowrap; }
+        .nav-menu > li > a:hover, .nav-menu > li > a.active { color: #ffffff !important; background: rgba(255,255,255,0.1); border-bottom-color: #d4a574; }
+        .nav-menu > li > a.active { font-weight: 600; }
+        .dropdown { position: relative; }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: #1a472a; border-top: 3px solid #d4a574; box-shadow: 0 8px 30px rgba(0,0,0,0.25); border-radius: 0 0 10px 10px; min-width: 200px; list-style: none; padding: 0.5rem 0; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: all 0.2s ease; z-index: 999; }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu li a { display: block; padding: 0.65rem 1.25rem; color: rgba(255,255,255,0.85) !important; text-decoration: none; font-size: 0.9rem; transition: all 0.2s ease; }
+        .dropdown-menu li a:hover { background: rgba(255,255,255,0.1); color: #ffffff !important; padding-left: 1.6rem; }
+        .mobile-toggle { display: none; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 0.5rem 0.75rem; color: white; font-size: 1.2rem; cursor: pointer; align-self: center; }
+
+        /* PAGE HEADER */
+        .page-header { background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 100%); color: white; padding: 60px 0 40px; text-align: center; }
+        .page-header h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 0.5rem; }
+        .page-header p { opacity: 0.85; font-size: 1rem; }
+
+        /* LAYOUT */
+        .dealer-locator-container { display: grid; grid-template-columns: 400px 1fr; min-height: calc(100vh - 280px); background: #f8f9fa; }
+        .dealer-sidebar { background: white; padding: 24px; overflow-y: auto; max-height: calc(100vh - 280px); box-shadow: 2px 0 10px rgba(0,0,0,0.08); }
+        .dealer-map-container { position: relative; height: calc(100vh - 280px); }
+        #dealerMap { width: 100%; height: 100%; }
+
+        /* SEARCH */
+        .search-box { position: relative; margin-bottom: 18px; }
+        .search-box input { width: 100%; padding: 12px 44px 12px 16px; border: 2px solid #e0e0e0; border-radius: 50px; font-size: 0.95rem; font-family: inherit; transition: border-color 0.2s; outline: none; }
+        .search-box input:focus { border-color: #2d5a3d; }
+        .search-box i { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: #999; pointer-events: none; }
+
+        /* CITY CHIPS */
+        .city-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .city-chip { padding: 6px 14px; background: #f0f4f2; border: 2px solid transparent; border-radius: 50px; cursor: pointer; font-size: 0.82rem; font-weight: 600; color: #2d5a3d; transition: all 0.2s; -webkit-tap-highlight-color: transparent; user-select: none; }
+        .city-chip:hover, .city-chip.active { background: #1a472a; color: white; border-color: #1a472a; }
+
+        /* RESULTS COUNT */
+        .results-count { color: #666; font-size: 0.88rem; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid #e8e8e8; }
+
+        /* DEALER LIST & CARDS */
+        .dealer-list { display: flex; flex-direction: column; gap: 12px; }
+        .dealer-card { background: white; border: 2px solid #e8f5e9; border-left: 4px solid transparent; border-radius: 12px; padding: 18px; cursor: pointer; transition: all 0.25s; }
+        .dealer-card:hover, .dealer-card.active { border-left-color: #2d5a3d; box-shadow: 0 4px 18px rgba(0,0,0,0.1); transform: translateX(3px); }
+        .dealer-card.active { background: #f0f7f0; }
+        .dealer-name { font-size: 1.05rem; font-weight: 700; color: #1a472a; margin-bottom: 5px; }
+        .dealer-city-badge { display: inline-block; padding: 3px 10px; background: #e8f5e9; color: #2d5a3d; border-radius: 50px; font-size: 0.75rem; font-weight: 700; margin-bottom: 8px; }
+        .dealer-info-row { color: #666; font-size: 0.88rem; margin-bottom: 5px; display: flex; align-items: center; gap: 7px; }
+        .dealer-info-row i { color: #2d5a3d; width: 14px; flex-shrink: 0; }
+        .dealer-contact-btns { display: flex; gap: 8px; margin-top: 12px; }
+        .contact-btn { flex: 1; padding: 9px 10px; border-radius: 8px; text-align: center; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.35rem; border: none; font-family: inherit; -webkit-tap-highlight-color: transparent; text-decoration: none; }
+        .contact-btn.call { background: #1a472a; color: white; }
+        .contact-btn.call:hover { background: #153d24; }
+        .contact-btn.call.no-phone { background: #ccc; cursor: default; pointer-events: none; }
+        .contact-btn.map-btn { background: #f0f4f2; color: #2d5a3d; }
+        .contact-btn.map-btn:hover { background: #e0ede3; }
+
+        /* NO RESULTS */
+        .no-dealers { text-align: center; padding: 40px 20px; color: #999; }
+        .no-dealers i { font-size: 2.5rem; margin-bottom: 12px; display: block; }
+
+        /* MAP POPUP */
+        .map-popup h3 { color: #1a472a; font-size: 0.95rem; margin-bottom: 4px; font-weight: 700; }
+        .map-popup p { color: #666; font-size: 0.82rem; margin-bottom: 2px; }
+        .leaflet-popup-content-wrapper { border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+        .leaflet-popup-content { margin: 12px 14px; }
+
+        /* FOOTER */
+        .footer { background: #1a472a; color: white; padding: 3rem 2rem 2rem; margin-top: 0; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2rem; }
+        .footer-brand p { opacity: 0.8; margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.6; }
+        .footer-column h4 { font-size: 0.95rem; margin-bottom: 1rem; font-weight: 700; position: relative; padding-bottom: 0.5rem; }
+        .footer-column h4::after { content:''; position: absolute; bottom: 0; left: 0; width: 28px; height: 2px; background: #d4a574; }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 0.5rem; }
+        .footer-column a { color: rgba(255,255,255,0.72); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+        .footer-column a:hover { color: white; }
+        .contact-info li { display: flex; align-items: flex-start; gap: 0.6rem; color: rgba(255,255,255,0.82); font-size: 0.88rem; margin-bottom: 0.6rem; }
+        .contact-info i { color: #d4a574; margin-top: 2px; flex-shrink: 0; }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; opacity: 0.65; font-size: 0.85rem; }
+        .social-links { display: flex; gap: 0.6rem; margin-top: 1rem; }
+        .social-links a { width: 34px; height: 34px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 7px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 0.88rem; transition: background 0.2s; }
+        .social-links a:hover { background: rgba(255,255,255,0.22); }
+
+        @media (max-width: 900px) {
+            .dealer-locator-container { grid-template-columns: 320px 1fr; }
+        }
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><img src="images/Logo/altiga.png" alt="Altiga Logo" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
+                <div class="logo-text">
+                    <span class="logo-main">Altiga Agri</span>
+                    <span class="logo-sub">Solutions (Pvt.) Ltd</span>
+                </div>
+            </a>
+            <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li class="dropdown">
+                    <a href="products.html">Products <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=insecticides">Insecticides</a></li>
+                        <li><a href="products.html?category=fungicides">Fungicides</a></li>
+                        <li><a href="products.html?category=weedicides">Weedicides</a></li>
+                        <li><a href="products.html?category=fertilizers">Fertilizers</a></li>
+                        <li><a href="products.html?category=micronutrients">Micronutrients</a></li>
+                        <li><a href="products.html?category=adjuvants">Adjuvants</a></li>
+                    </ul>
+                </li>
+                <li><a href="crops.html">Crop Solutions</a></li>
+                <li><a href="dealers.html" class="active">Dealer Locator</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div style="max-width:1200px;margin:0 auto;padding:0 2rem;">
+            <h1>Find Our Dealers in Balochistan</h1>
+            <p>45 authorized dealers across 27 cities in Balochistan</p>
+        </div>
+    </section>
+
+    <div class="dealer-locator-container">
+        <div class="dealer-sidebar">
+            <div class="search-box">
+                <input type="text" id="searchDealers" placeholder="Search by name or city...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="city-filters" id="cityFilters">
+                <div class="city-chip active" data-city="all">All Cities</div>
+                <div class="city-chip" data-city="khuzdar">Khuzdar</div>
+                <div class="city-chip" data-city="quetta">Quetta</div>
+                <div class="city-chip" data-city="dera-murad-jamali">Dera Murad Jamali</div>
+                <div class="city-chip" data-city="dukki">Dukki</div>
+                <div class="city-chip" data-city="hub">Hub</div>
+                <div class="city-chip" data-city="sibi">Sibi</div>
+                <div class="city-chip" data-city="turbat">Turbat</div>
+                <div class="city-chip" data-city="sanjavi">Sanjavi</div>
+                <div class="city-chip" data-city="dera-allahyar">Dera Allahyar</div>
+                <div class="city-chip" data-city="harnai">Harnai</div>
+                <div class="city-chip" data-city="kuchlak">Kuchlak</div>
+                <div class="city-chip" data-city="uthal">Uthal</div>
+                <div class="city-chip" data-city="nall">Nall</div>
+                <div class="city-chip" data-city="loralai">Loralai</div>
+                <div class="city-chip" data-city="lasbela">Lasbela</div>
+                <div class="city-chip" data-city="mastung">Mastung</div>
+                <div class="city-chip" data-city="panjgor">Panjgor</div>
+                <div class="city-chip" data-city="khanozai">Khanozai</div>
+                <div class="city-chip" data-city="qilla-saifullah">Qilla Saifullah</div>
+                <div class="city-chip" data-city="zhob">Zhob</div>
+                <div class="city-chip" data-city="sohbatpur">Sohbatpur</div>
+                <div class="city-chip" data-city="kharan">Kharan</div>
+                <div class="city-chip" data-city="noshki">Noshki</div>
+                <div class="city-chip" data-city="wadh">Wadh</div>
+                <div class="city-chip" data-city="pishin">Pishin</div>
+                <div class="city-chip" data-city="kalat">Kalat</div>
+                <div class="city-chip" data-city="mashkay">Mashkay</div>
+            </div>
+            <div class="results-count"><span id="dealerCount">0</span> dealers found</div>
+            <div class="dealer-list" id="dealerList"></div>
+        </div>
+        <div class="dealer-map-container">
+            <div id="dealerMap"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div style="max-width:1200px;margin:0 auto;">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon"><img src="images/Logo/altiga.png" alt="Altiga Logo" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
+                        <div class="logo-text"><span class="logo-main">Altiga Agri</span><span class="logo-sub">Solutions (Pvt.) Ltd</span></div>
+                    </a>
+                    <p>Pakistan's leading crop protection company serving Balochistan farmers.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/923058366461"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="crops.html">Crop Solutions</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Eastern Bypass Industrial Zone, Quetta, Balochistan</span></li>
+                        <li><i class="fas fa-phone"></i><span><a href="tel:+923058366461" style="color:inherit;">+92 305 8366461</a></span></li>
+                        <li><i class="fas fa-envelope"></i><span>info@altigaagri.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Altiga Agri Solutions (Pvt.) Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="main.js"></script>
+    <script>
+    const dealersData = [
+            {id:1,name:"Abbas Zarai Markaz",city:"khuzdar",cityName:"Khuzdar",phone:"+92 3458933046",lat:27.812,lng:66.6113},
+            {id:2,name:"Sada Bahar Zarai Markaz",city:"khuzdar",cityName:"Khuzdar",phone:"+92 3337952915",lat:27.815,lng:66.613},
+            {id:3,name:"Wazir Cropcare",city:"khuzdar",cityName:"Khuzdar",phone:"+92 3154241172",lat:27.81,lng:66.61},
+            {id:4,name:"Khizer Brothers Zarai Markaz",city:"quetta",cityName:"Quetta",phone:"+92 3331465984",lat:30.1798,lng:66.975},
+            {id:5,name:"Salman Zarai Markaz",city:"quetta",cityName:"Quetta",phone:"+92 3445378326",lat:30.182,lng:66.978},
+            {id:6,name:"Shams Agro Chemicals",city:"quetta",cityName:"Quetta",phone:"+92 3327878584",lat:30.185,lng:66.98},
+            {id:7,name:"Zakir Hussain & Brothers",city:"quetta",cityName:"Quetta",phone:"+92 3218003666",lat:30.176,lng:66.972},
+            {id:8,name:"Al Farooq Zarai Markaz",city:"dera-murad-jamali",cityName:"Dera Murad Jamali",phone:"+92 3009386113",lat:29.5,lng:68.1},
+            {id:9,name:"Mengal Zarai Markaz",city:"dera-murad-jamali",cityName:"Dera Murad Jamali",phone:"+92 3111503353",lat:29.502,lng:68.102},
+            {id:10,name:"Mustung Zarai Markaz",city:"dera-murad-jamali",cityName:"Dera Murad Jamali",phone:"+92 3330371273",lat:29.498,lng:68.098},
+            {id:11,name:"Sadaqat Zarai Markaz",city:"dera-murad-jamali",cityName:"Dera Murad Jamali",phone:"+92 3342063186",lat:29.504,lng:68.104},
+            {id:12,name:"Hasil Zarai Markaz",city:"dukki",cityName:"Dukki",phone:"+92 3118336814",lat:30.1534,lng:68.5278},
+            {id:13,name:"Rehan Zarai Markaz",city:"dukki",cityName:"Dukki",phone:"+92 3351162161",lat:30.155,lng:68.5295},
+            {id:14,name:"Zakir Hussain and Master Zarai Markaz",city:"dukki",cityName:"Dukki",phone:"+92 3327982196",lat:30.152,lng:68.526},
+            {id:15,name:"Arsalan Zarai Markaz",city:"hub",cityName:"Hub",phone:"+92 3342229199",lat:25.374,lng:67.04},
+            {id:16,name:"Miras Zarai Markaz",city:"hub",cityName:"Hub",phone:"+92 3362102686",lat:25.376,lng:67.042},
+            {id:17,name:"Shainsha Zarai Markaz",city:"hub",cityName:"Hub",phone:"+92 3152615536",lat:25.372,lng:67.038},
+            {id:18,name:"Ajwa Agro Services",city:"sibi",cityName:"Sibi",phone:"+92 3337818864",lat:29.5435,lng:67.8776},
+            {id:19,name:"Al Madina Zarai Markaz",city:"sibi",cityName:"Sibi",phone:"+92 3330381203",lat:29.545,lng:67.879},
+            {id:20,name:"Sattar Zarai Markaz",city:"sibi",cityName:"Sibi",phone:"+92 3033845326",lat:29.542,lng:67.876},
+            {id:21,name:"Abdul Sattar Zarai Markaz",city:"turbat",cityName:"Turbat",phone:"+92 3322175231",lat:26.0001,lng:63.0417},
+            {id:22,name:"Ahmed Ullah Zarai Markaz",city:"sanjavi",cityName:"Sanjavi",phone:"+92 3337783016",lat:30.78,lng:68.5},
+            {id:23,name:"Smallen Zarai Markaz",city:"sanjavi",cityName:"Sanjavi",phone:"+92 3337783016",lat:30.782,lng:68.502},
+            {id:24,name:"Al Hussaini Zarai Markaz",city:"dera-allahyar",cityName:"Dera Allahyar",phone:"+92 3473756636",lat:29.25,lng:68.35},
+            {id:25,name:"Zeeshan Zarai Markaz",city:"dera-allahyar",cityName:"Dera Allahyar",phone:"+92 3455498441",lat:29.252,lng:68.352},
+            {id:26,name:"Al Nizam Zarai Markaz",city:"harnai",cityName:"Harnai",phone:"+92 3003887139",lat:30.1,lng:67.93},
+            {id:27,name:"Al-Hafiz Zarai Markaz",city:"kuchlak",cityName:"Kuchlak",phone:"+92 3128382595",lat:30.54,lng:66.99},
+            {id:28,name:"Altiga Agri Solutions",city:"uthal",cityName:"Uthal",phone:"+92 3098002925",lat:25.81,lng:66.62},
+            {id:29,name:"Arbab Bazgar Zarai Markaz",city:"nall",cityName:"Nall",phone:"+92 3193500796",lat:27.75,lng:65.95},
+            {id:30,name:"Atta-Aziz Zarai Markaz",city:"loralai",cityName:"Loralai",phone:"+92 3133000036",lat:30.3716,lng:68.5907},
+            {id:31,name:"Balochistan Zarai Markaz Lasbela",city:"lasbela",cityName:"Lasbela",phone:"+92 3062208880",lat:26.3,lng:66.65},
+            {id:32,name:"Master Zarai Markaz",city:"lasbela",cityName:"Lasbela",phone:"+92 3072543404",lat:26.302,lng:66.652},
+            {id:33,name:"Bangalzai Traders",city:"mastung",cityName:"Mastung",phone:"+92 3337964942",lat:29.793,lng:66.845},
+            {id:34,name:"Caravan Kishawarzi Zarai Markaz",city:"panjgor",cityName:"Panjgor",phone:"+92 3327867566",lat:26.9685,lng:64.099},
+            {id:35,name:"Hassan Zarai Markaz",city:"khanozai",cityName:"Khanozai",phone:"+92 3003901074",lat:30.45,lng:67.3},
+            {id:36,name:"Khaisor Zarai Markaz",city:"qilla-saifullah",cityName:"Qilla Saifullah",phone:"+92 3337711482",lat:30.7,lng:68.35},
+            {id:37,name:"Pamir Zarai Markaz",city:"qilla-saifullah",cityName:"Qilla Saifullah",phone:"+92 3178008600",lat:30.702,lng:68.352},
+            {id:38,name:"Kissan Zarai Markaz",city:"zhob",cityName:"Zhob",phone:"+92 3454177337",lat:31.3412,lng:69.4481},
+            {id:39,name:"Nazir Zarai Markaz",city:"sohbatpur",cityName:"Sohbatpur",phone:"+92 3027528570",lat:28.45,lng:68.0},
+            {id:40,name:"PestTech Solutions",city:"kharan",cityName:"Kharan",phone:"+92 3128492093",lat:27.653,lng:65.42},
+            {id:41,name:"Sameer Fertilizer & Zarai Markaz",city:"noshki",cityName:"Noshki",phone:"+92 3400806609",lat:27.35,lng:65.9},
+            {id:42,name:"Suban Agriculture Store",city:"wadh",cityName:"Wadh",phone:"+92 3337990580",lat:27.05,lng:66.65},
+            {id:43,name:"Yaqoob Agha Zarai Markaz",city:"pishin",cityName:"Pishin",phone:"+92 3003878131",lat:30.576,lng:67.0005},
+            {id:44,name:"Zohaib Zarai Markaz",city:"kalat",cityName:"Kalat",phone:"+92 3342441714",lat:29.02,lng:66.59},
+            {id:45,name:"Balochistan Zarai Markaz Mashkay",city:"mashkay",cityName:"Mashkay",phone:"N/A",lat:27.0,lng:65.5}
+    ];
+
+    let map, markers = [], activeId = null;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        initMap();
+        renderDealers(dealersData);
+        setupListeners();
+    });
+
+    function initMap() {
+        map = L.map('dealerMap').setView([29.5, 66.5], 7);
+        window.dealerMap = map;
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        dealersData.forEach(function(d) {
+            var m = L.marker([d.lat, d.lng]).addTo(map);
+            m.bindPopup(
+                '<div class="map-popup"><h3>' + d.name + '</h3>' +
+                '<p><i class="fas fa-map-marker-alt"></i> ' + d.cityName + '</p>' +
+                '<p><i class="fas fa-phone"></i> ' + d.phone + '</p></div>'
+            );
+            m.dealerId = d.id;
+            markers.push(m);
+        });
+    }
+
+    function renderDealers(list) {
+        var el = document.getElementById('dealerList');
+        document.getElementById('dealerCount').textContent = list.length;
+        if (!list.length) {
+            el.innerHTML = '<div class="no-dealers"><i class="fas fa-search"></i><p>No dealers found.</p></div>';
+            return;
+        }
+        var frag = document.createDocumentFragment();
+        list.forEach(function(d) {
+            var card = document.createElement('div');
+            card.className = 'dealer-card' + (d.id === activeId ? ' active' : '');
+            card.dataset.id = d.id;
+            var callBtn = d.phone !== 'N/A'
+                ? '<a href="tel:' + d.phone.replace(/\s/g,'') + '" class="contact-btn call"><i class="fas fa-phone"></i> Call</a>'
+                : '<span class="contact-btn call no-phone"><i class="fas fa-phone"></i> No Phone</span>';
+            card.innerHTML =
+                '<div class="dealer-name">' + d.name + '</div>' +
+                '<span class="dealer-city-badge"><i class="fas fa-map-marker-alt"></i> ' + d.cityName + '</span>' +
+                '<div class="dealer-info-row"><i class="fas fa-phone"></i> ' + d.phone + '</div>' +
+                '<div class="dealer-contact-btns">' +
+                    callBtn +
+                    '<button class="contact-btn map-btn" onclick="viewOnMap(' + d.id + ')"><i class="fas fa-map-marked-alt"></i> View Map</button>' +
+                '</div>';
+            card.addEventListener('click', function(e) {
+                if (!e.target.closest('a') && !e.target.closest('button')) viewOnMap(d.id);
+            });
+            frag.appendChild(card);
+        });
+        el.innerHTML = '';
+        el.appendChild(frag);
+    }
+
+    function viewOnMap(id) {
+        document.querySelectorAll('.dealer-card').forEach(function(c){ c.classList.remove('active'); });
+        var card = document.querySelector('.dealer-card[data-id="' + id + '"]');
+        if (card) { card.classList.add('active'); card.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+        var m = markers.find(function(mk){ return mk.dealerId === id; });
+        if (m) { map.setView(m.getLatLng(), 13); m.openPopup(); }
+        activeId = id;
+        if (window.innerWidth <= 768 && window.switchToMapTab) window.switchToMapTab();
+    }
+
+    function setupListeners() {
+        document.getElementById('searchDealers').addEventListener('input', filter);
+        document.querySelectorAll('.city-chip').forEach(function(chip) {
+            chip.addEventListener('click', function() {
+                document.querySelectorAll('.city-chip').forEach(function(c){ c.classList.remove('active'); });
+                this.classList.add('active');
+                filter();
+            });
+        });
+    }
+
+    function filter() {
+        var term = document.getElementById('searchDealers').value.toLowerCase();
+        var city = document.querySelector('.city-chip.active').dataset.city;
+        var res = dealersData.filter(function(d) {
+            var matchSearch = !term || d.name.toLowerCase().includes(term) || d.cityName.toLowerCase().includes(term);
+            var matchCity = city === 'all' || d.city === city;
+            return matchSearch && matchCity;
+        });
+        renderDealers(res);
+        markers.forEach(function(m) {
+            var vis = res.some(function(d){ return d.id === m.dealerId; });
+            vis ? m.addTo(map) : m.remove();
+        });
+    }
+    </script>
+    <script src="mobile-improvements.js"></script>
+</body>
+</html>

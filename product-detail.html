@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Altiga Agri Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+<style>
+        /* ===== NAVBAR OVERHAUL ===== */
+        .navbar { background: #1a472a !important; box-shadow: 0 2px 20px rgba(0,0,0,0.3) !important; padding: 0 !important; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: stretch; min-height: 68px; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: #ffffff !important; padding: 0.75rem 0; }
+        .logo-icon { width: 42px; height: 42px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .logo-main { font-weight: 800; font-size: 1.15rem; color: #ffffff; line-height: 1.2; }
+        .logo-sub { font-size: 0.72rem; color: rgba(255,255,255,0.75); font-weight: 400; }
+        .nav-menu { display: flex; list-style: none; gap: 0; align-items: stretch; margin: 0; padding: 0; }
+        .nav-menu > li { display: flex; align-items: stretch; }
+        .nav-menu > li > a { display: flex; align-items: center; padding: 0 1.25rem; text-decoration: none; color: rgba(255,255,255,0.85) !important; font-weight: 500; font-size: 0.92rem; transition: all 0.2s ease; border-bottom: 3px solid transparent; white-space: nowrap; }
+        .nav-menu > li > a:hover, .nav-menu > li > a.active { color: #ffffff !important; background: rgba(255,255,255,0.1); border-bottom-color: #d4a574; }
+        .dropdown { position: relative; }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: #1a472a; border-top: 3px solid #d4a574; box-shadow: 0 8px 30px rgba(0,0,0,0.25); border-radius: 0 0 10px 10px; min-width: 200px; list-style: none; padding: 0.5rem 0; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: all 0.2s ease; z-index: 999; }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu li a { display: block; padding: 0.65rem 1.25rem; color: rgba(255,255,255,0.85) !important; text-decoration: none; font-size: 0.9rem; transition: all 0.2s ease; }
+        .dropdown-menu li a:hover { background: rgba(255,255,255,0.1); color: #ffffff !important; padding-left: 1.6rem; }
+        .mobile-toggle { display: none; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 0.5rem 0.75rem; color: white; font-size: 1.2rem; cursor: pointer; align-self: center; }
+        @media (max-width: 768px) {
+            .mobile-toggle { display: flex; }
+            .nav-menu { position: fixed; top: 68px; left: 0; right: 0; background: #1a472a; flex-direction: column; padding: 1rem 0; box-shadow: 0 8px 20px rgba(0,0,0,0.3); transform: translateY(-110%); opacity: 0; transition: all 0.3s ease; z-index: 999; }
+            .nav-menu.active { transform: translateY(0); opacity: 1; }
+            .nav-menu > li > a { border-bottom: none; border-left: 3px solid transparent; padding: 0.85rem 1.5rem; }
+            .nav-menu > li > a:hover, .nav-menu > li > a.active { border-left-color: #d4a574; border-bottom: none; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border-radius: 0; border-top: none; background: rgba(0,0,0,0.15); }
+        }
+</style>
+    <link rel="stylesheet" href="mobile-improvements.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">Altiga Agri</span>
+                    <span class="logo-sub">Solutions (Pvt.) Ltd</span>
+                </div>
+            </a>
+            
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li class="dropdown">
+                    <a href="products.html" class="active">Products <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=insecticides">Insecticides</a></li>
+                        <li><a href="products.html?category=fungicides">Fungicides</a></li>
+                        <li><a href="products.html?category=weedicides">Weedicides</a></li>
+                        <li><a href="products.html?category=fertilizers">Fertilizers</a></li>
+                        <li><a href="products.html?category=micronutrients">Micronutrients</a></li>
+                    </ul>
+                </li>
+                <li><a href="crops.html">Crop Solutions</a></li>
+                <li><a href="dealers.html">Dealer Locator</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <section class="section product-detail">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="products.html">Products</a>
+                <i class="fas fa-chevron-right"></i>
+                <span id="breadcrumbCategory">Insecticides</span>
+                <i class="fas fa-chevron-right"></i>
+                <span id="breadcrumbProduct">Lambada 2.5EC</span>
+            </nav>
+            
+            <div class="product-detail-grid">
+                <!-- Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="mainImage" src="" alt="Product">
+                        <div class="image-badge" id="productBadge">Best Seller</div>
+                    </div>
+                    <div class="thumbnail-list" id="thumbnailList">
+                        <!-- Thumbnails populated by JS -->
+                    </div>
+                </div>
+                
+                <!-- Product Info -->
+                <div class="product-info-detail">
+                    <div class="product-header">
+                        <span class="product-category" id="detailCategory">Insecticide</span>
+                        <h1 class="product-title" id="detailName">Lambada 2.5EC</h1>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-text">4.9 (128 reviews)</span>
+                        </div>
+                    </div>
+                    
+                    <p class="product-description" id="detailDescription">
+                        Lambda-cyhalothrin based broad-spectrum insecticide effective against a wide range of pests in cotton, wheat, and vegetable crops.
+                    </p>
+                    
+                    <div class="product-specs">
+                        <h3>Product Specifications</h3>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <span class="spec-label">Active Ingredient</span>
+                                <span class="spec-value" id="detailIngredient">Lambda-cyhalothrin 2.5%</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Formulation</span>
+                                <span class="spec-value" id="detailFormulation">EC (Emulsifiable Concentrate)</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Target Crops</span>
+                                <span class="spec-value" id="detailCrops">Cotton, Wheat, Vegetables</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Pack Sizes</span>
+                                <span class="spec-value" id="detailPack">1L, 5L</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Target Pests</span>
+                                <span class="spec-value" id="detailPests">Bollworms, Aphids, Jassids, Thrips</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Application</span>
+                                <span class="spec-value">Foliar Spray</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <a href="dealers.html" class="btn btn-primary btn-lg">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Find Dealer
+                        </a>
+                        <a href="contact.html?product=lambada" class="btn btn-outline btn-lg">
+                            <i class="fas fa-envelope"></i>
+                            Enquire Now
+                        </a>
+                    </div>
+                    
+                    <div class="product-share">
+                        <span>Share:</span>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/923058366461"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Tabs -->
+            <div class="product-tabs">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="description">Description</button>
+                    <button class="tab-btn" data-tab="application">Application</button>
+                    <button class="tab-btn" data-tab="safety">Safety</button>
+                    <button class="tab-btn" data-tab="reviews">Reviews</button>
+                </div>
+                
+                <div class="tabs-content">
+                    <div class="tab-panel active" id="description">
+                        <h3>Product Description</h3>
+                        <p id="fullDescription">
+                            Lambada 2.5EC is a highly effective synthetic pyrethroid insecticide containing Lambda-cyhalothrin. It provides quick knockdown and long residual control of a broad spectrum of insect pests. The emulsifiable concentrate formulation ensures easy mixing and thorough coverage.
+                        </p>
+                        <h4>Key Benefits:</h4>
+                        <ul>
+                            <li>Quick knockdown action against pests</li>
+                            <li>Long-lasting residual protection</li>
+                            <li>Effective at low doses - economical for farmers</li>
+                            <li>Rainfast within 2 hours of application</li>
+                            <li>Compatible with most commonly used pesticides</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tab-panel" id="application">
+                        <h3>Application Guidelines</h3>
+                        <div class="application-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Crop</th>
+                                        <th>Pest</th>
+                                        <th>Dose/Acre</th>
+                                        <th>Waiting Period</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Cotton</td>
+                                        <td>Bollworms, Jassids</td>
+                                        <td>400-500ml</td>
+                                        <td>15 days</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Wheat</td>
+                                        <td>Aphids</td>
+                                        <td>300-400ml</td>
+                                        <td>21 days</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Vegetables</td>
+                                        <td>Fruit borer, Diamondback moth</td>
+                                        <td>250-350ml</td>
+                                        <td>7 days</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-panel" id="safety">
+                        <h3>Safety Information</h3>
+                        <div class="safety-info">
+                            <div class="safety-item">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Keep out of reach of children</span>
+                            </div>
+                            <div class="safety-item">
+                                <i class="fas fa-hand-sparkles"></i>
+                                <span>Wear protective clothing during application</span>
+                            </div>
+                            <div class="safety-item">
+                                <i class="fas fa-wind"></i>
+                                <span>Avoid spray drift to non-target areas</span>
+                            </div>
+                            <div class="safety-item">
+                                <i class="fas fa-fish"></i>
+                                <span>Toxic to fish and aquatic organisms</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-panel" id="reviews">
+                        <h3>Customer Reviews</h3>
+                        <div class="reviews-list">
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <div class="reviewer">Ahmad Khan - Farmer, Multan</div>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <p class="review-text">Excellent product for cotton bollworm control. Saw results within 24 hours. Highly recommended!</p>
+                            </div>
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <div class="reviewer">Muhammad Ali - Dealer, Lahore</div>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <p class="review-text">Farmers keep coming back for this product. Very effective and economical.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Related Products -->
+            <div class="related-products">
+                <h3>Related Products</h3>
+                <div class="products-grid" id="relatedProducts">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-main">Altiga Agri</span>
+                            <span class="logo-sub">Solutions (Pvt.) Ltd</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="dealers.html">Dealers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Altiga Agri Solutions (Pvt.) Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Product detail page functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get product ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id') || 1;
+            
+            // Find product
+            const product = products.find(p => p.id == productId) || products[0];
+            
+            // Update page content
+            document.getElementById('breadcrumbCategory').textContent = product.category.charAt(0).toUpperCase() + product.category.slice(1) + 's';
+            document.getElementById('breadcrumbProduct').textContent = product.name;
+            document.getElementById('mainImage').src = product.image;
+            document.getElementById('mainImage').alt = product.name;
+            document.getElementById('productBadge').textContent = product.badge;
+            document.getElementById('detailCategory').textContent = product.category;
+            document.getElementById('detailName').textContent = product.name;
+            document.getElementById('detailDescription').textContent = product.description;
+            document.getElementById('detailIngredient').textContent = product.ingredient;
+            document.getElementById('detailFormulation').textContent = product.formulation;
+            document.getElementById('detailCrops').textContent = product.crops;
+            document.getElementById('detailPack').textContent = product.pack;
+            
+            // Load related products
+            const related = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 3);
+            const relatedContainer = document.getElementById('relatedProducts');
+            related.forEach(p => {
+                relatedContainer.innerHTML += createProductCard(p);
+            });
+            
+            // Tab functionality
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    document.getElementById(this.dataset.tab).classList.add('active');
+                });
+            });
+        });
+    </script>
+    <script>
+        // mobile toggle: handled by mobile-improvements.js });
+    </script>
+    <script src="mobile-improvements.js"></script>
+</body>
+</html>

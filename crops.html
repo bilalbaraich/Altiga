@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Solutions | Altiga Agri Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a472a;
+            --primary-light: #2d5a3d;
+            --accent: #d4a574;
+            --accent-dark: #b8864a;
+            --bg: #f4f7f4;
+            --white: #ffffff;
+            --text: #1a1a1a;
+            --muted: #666;
+            --border: #e0e8e2;
+            --shadow-sm: 0 2px 10px rgba(26,71,42,0.08);
+            --shadow-md: 0 6px 24px rgba(26,71,42,0.12);
+            --shadow-lg: 0 12px 40px rgba(26,71,42,0.18);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+
+        /* NAVBAR */
+        .navbar { background: var(--primary); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.3); padding: 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: stretch; min-height: 68px; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: #fff; padding: 0.75rem 0; }
+        .logo-icon { width: 42px; height: 42px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-main { font-weight: 800; font-size: 1.15rem; color: #fff; line-height: 1.2; }
+        .logo-sub { font-size: 0.72rem; color: rgba(255,255,255,0.75); font-weight: 400; }
+        .nav-menu { display: flex; list-style: none; gap: 0; align-items: stretch; margin: 0; padding: 0; }
+        .nav-menu > li { display: flex; align-items: stretch; }
+        .nav-menu > li > a { display: flex; align-items: center; padding: 0 1.25rem; text-decoration: none; color: rgba(255,255,255,0.85); font-weight: 500; font-size: 0.92rem; letter-spacing: 0.01em; transition: var(--transition); border-bottom: 3px solid transparent; white-space: nowrap; }
+        .nav-menu > li > a:hover, .nav-menu > li > a.active { color: #fff; background: rgba(255,255,255,0.1); border-bottom-color: var(--accent); }
+        .nav-menu > li > a.active { font-weight: 600; }
+        .dropdown { position: relative; }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--primary); border-top: 3px solid var(--accent); box-shadow: 0 8px 30px rgba(0,0,0,0.25); border-radius: 0 0 10px 10px; min-width: 200px; list-style: none; padding: 0.5rem 0; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: var(--transition); z-index: 999; }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu li a { display: block; padding: 0.65rem 1.25rem; color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; transition: var(--transition); }
+        .dropdown-menu li a:hover { background: rgba(255,255,255,0.1); color: #fff; padding-left: 1.6rem; }
+        .mobile-toggle { display: none; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 0.5rem 0.75rem; color: white; font-size: 1.2rem; cursor: pointer; align-self: center; }
+
+        /* PAGE HEADER */
+        .page-header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, #3a7d52 100%); color: white; padding: 5rem 2rem 4rem; text-align: center; position: relative; overflow: hidden; }
+        .page-header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 70% 50%, rgba(212,165,116,0.12) 0%, transparent 60%); }
+        .page-header-content { position: relative; z-index: 1; }
+        .page-tag { display: inline-block; background: rgba(212,165,116,0.2); border: 1px solid rgba(212,165,116,0.4); color: var(--accent); padding: 0.35rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.25rem; }
+        .page-header h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem; font-weight: 700; }
+        .page-header p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto 1.5rem; }
+        .breadcrumb { display: flex; justify-content: center; align-items: center; gap: 0.5rem; font-size: 0.85rem; opacity: 0.75; }
+        .breadcrumb a { color: white; text-decoration: none; }
+
+        /* FILTER BAR */
+        .crop-filter-bar { background: white; border-bottom: 1px solid var(--border); position: sticky; top: 68px; z-index: 900; box-shadow: var(--shadow-sm); }
+        .crop-filter-inner { max-width: 1200px; margin: 0 auto; padding: 0.75rem 2rem; display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; }
+        .crop-filter-inner::-webkit-scrollbar { display: none; }
+        .crop-pill { flex-shrink: 0; display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.25rem; background: transparent; border: 2px solid var(--border); border-radius: 50px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: var(--transition); white-space: nowrap; user-select: none; font-family: inherit; }
+        .crop-pill:hover { border-color: var(--primary-light); color: var(--primary); background: rgba(26,71,42,0.04); }
+        .crop-pill.active { background: var(--primary); border-color: var(--primary); color: white; box-shadow: 0 4px 12px rgba(26,71,42,0.25); }
+
+        /* CONTAINER */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .crop-grid-section { padding: 3rem 0 5rem; }
+
+        /* CROPS GRID */
+        .crops-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+
+        /* CROP CARD */
+        .crop-card { background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); cursor: pointer; border: 2px solid transparent; }
+        .crop-card:hover { box-shadow: var(--shadow-md); border-color: var(--primary-light); transform: translateY(-3px); }
+        .crop-card.expanded { grid-column: 1 / -1; border-color: var(--primary); box-shadow: var(--shadow-lg); transform: none; cursor: default; overflow: visible; }
+
+        .crop-card-thumb { position: relative; overflow: hidden; height: 200px; transition: height 0.4s ease; }
+        .crop-card.expanded .crop-card-thumb { height: 320px; }
+        .crop-card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .crop-card:not(.expanded):hover .crop-card-thumb img { transform: scale(1.06); }
+        .crop-thumb-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,71,42,0.75) 0%, transparent 55%); }
+        .crop-thumb-meta { position: absolute; bottom: 1rem; left: 1.25rem; right: 1.25rem; display: flex; justify-content: space-between; align-items: flex-end; }
+        .crop-thumb-title { color: white; font-size: 1.5rem; font-weight: 700; font-family: 'Playfair Display', serif; text-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+        .crop-thumb-badge { background: var(--accent); color: white; font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 50px; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+
+        .crop-card-header { padding: 1.1rem 1.4rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+        .crop-header-left { display: flex; align-items: center; gap: 0.75rem; }
+        .crop-icon-circle { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1rem; flex-shrink: 0; }
+        .crop-card-name { font-size: 1.05rem; font-weight: 700; color: var(--primary); }
+        .crop-card-subtitle { font-size: 0.78rem; color: var(--muted); }
+        .expand-btn { width: 34px; height: 34px; background: var(--bg); border: 2px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-light); font-size: 0.8rem; transition: var(--transition); flex-shrink: 0; }
+        .crop-card.expanded .expand-btn { background: var(--primary); border-color: var(--primary); color: white; transform: rotate(45deg); }
+
+        .crop-seasons { display: flex; gap: 0.5rem; padding: 0.75rem 1.4rem; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+        .season-chip { display: flex; align-items: center; gap: 0.4rem; background: #fff8e8; border: 1px solid #f0d8a0; color: #865d00; padding: 0.28rem 0.7rem; border-radius: 50px; font-size: 0.76rem; font-weight: 600; }
+
+        .crop-card-summary { padding: 0.9rem 1.4rem 1.1rem; font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+        .crop-card.expanded .crop-card-summary { display: none; }
+
+        /* EXPANDED DETAIL */
+        .crop-detail { display: none; padding: 1.75rem 1.5rem; border-top: 1px solid var(--border); animation: fadeIn 0.35s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+        .crop-card.expanded .crop-detail { display: block; }
+
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.75rem; }
+        .detail-panel { background: var(--bg); border-radius: 12px; padding: 1.25rem; border: 1px solid var(--border); }
+        .detail-panel-title { display: flex; align-items: center; gap: 0.6rem; font-size: 0.92rem; font-weight: 700; color: var(--primary); margin-bottom: 0.9rem; padding-bottom: 0.65rem; border-bottom: 2px solid var(--border); }
+        .detail-panel-title i { color: var(--primary-light); }
+        .detail-items { display: flex; flex-direction: column; gap: 0.55rem; }
+        .detail-item { background: white; padding: 0.8rem 1rem; border-radius: 8px; border-left: 3px solid var(--primary-light); transition: var(--transition); }
+        .detail-item:hover { border-left-color: var(--accent); box-shadow: var(--shadow-sm); transform: translateX(3px); }
+        .detail-item strong { display: block; color: var(--primary); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.18rem; }
+        .detail-item span { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+
+        /* PRODUCTS REC */
+        .products-rec { background: linear-gradient(135deg, #edf5ef, #dceee0); border-radius: 12px; padding: 1.4rem; margin-bottom: 1.4rem; border: 1px solid #c5dfc9; }
+        .products-rec-title { display: flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; font-weight: 700; color: var(--primary); margin-bottom: 1.1rem; }
+        .products-rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.9rem; }
+        .rec-card { background: white; padding: 1rem; border-radius: 10px; border-left: 4px solid var(--primary-light); box-shadow: 0 2px 8px rgba(0,0,0,0.05); transition: var(--transition); }
+        .rec-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .rec-card-type { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.55rem; }
+        .rec-card-type.pest { color: #c0392b; }
+        .rec-card-type.disease { color: var(--primary); }
+        .rec-card-type.nutrition { color: #1565c0; }
+        .rec-card-type.weed { color: #6a1b9a; }
+        .rec-products { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .product-link-chip { display: inline-block; background: var(--primary); color: white; padding: 0.26rem 0.75rem; border-radius: 50px; font-size: 0.76rem; font-weight: 600; text-decoration: none; transition: var(--transition); }
+        .product-link-chip:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+
+        /* BEST PRACTICES */
+        .best-practices { background: linear-gradient(135deg, #f3e9f8, #e8d5f2); border-radius: 12px; padding: 1.4rem; border: 1px solid #d5b8e8; }
+        .best-practices-title { display: flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; font-weight: 700; color: #4a148c; margin-bottom: 0.9rem; }
+        .practices-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.55rem; }
+        .practice-item { display: flex; align-items: flex-start; gap: 0.55rem; background: white; padding: 0.7rem 0.9rem; border-radius: 8px; font-size: 0.82rem; color: #4a148c; font-weight: 500; line-height: 1.5; }
+        .practice-item i { color: #7b1fa2; margin-top: 0.15rem; flex-shrink: 0; }
+
+        .close-detail-btn { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 1.25rem auto 0; background: none; border: 2px solid var(--border); color: var(--muted); padding: 0.6rem 1.5rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: var(--transition); font-family: inherit; }
+        .close-detail-btn:hover { border-color: var(--primary); color: var(--primary); background: rgba(26,71,42,0.04); }
+
+        /* FOOTER */
+        .footer { background: var(--primary); color: white; padding: 4rem 2rem 2rem; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 3rem; margin-bottom: 3rem; }
+        .footer-brand p { opacity: 0.85; margin-top: 1rem; line-height: 1.6; font-size: 0.92rem; }
+        .social-links { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
+        .social-links a { width: 36px; height: 36px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 0.9rem; transition: var(--transition); }
+        .social-links a:hover { background: rgba(255,255,255,0.25); }
+        .footer-column h4 { font-size: 1rem; margin-bottom: 1.25rem; font-weight: 700; position: relative; padding-bottom: 0.5rem; }
+        .footer-column h4::after { content: ''; position: absolute; bottom: 0; left: 0; width: 32px; height: 2px; background: var(--accent); }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 0.6rem; }
+        .footer-column a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.92rem; transition: var(--transition); }
+        .footer-column a:hover { color: white; padding-left: 4px; }
+        .contact-info li { display: flex; align-items: center; gap: 0.75rem; color: rgba(255,255,255,0.85); font-size: 0.9rem; }
+        .contact-info i { color: var(--accent); width: 18px; }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; opacity: 0.75; font-size: 0.88rem; flex-wrap: wrap; gap: 0.5rem; }
+        .footer-links { display: flex; gap: 1.5rem; }
+        .footer-links a { color: rgba(255,255,255,0.75); text-decoration: none; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) { .crops-grid { grid-template-columns: repeat(2, 1fr); } .footer-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; } }
+/* old mobile nav @media removed — see mobile-improvements.css */
+    
+        /* ===== NAVBAR OVERHAUL ===== */
+        .navbar { background: #1a472a !important; box-shadow: 0 2px 20px rgba(0,0,0,0.3) !important; padding: 0 !important; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: stretch; min-height: 68px; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: #ffffff !important; padding: 0.75rem 0; }
+        .logo-icon { width: 42px; height: 42px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .logo-main { font-weight: 800; font-size: 1.15rem; color: #ffffff; line-height: 1.2; }
+        .logo-sub { font-size: 0.72rem; color: rgba(255,255,255,0.75); font-weight: 400; }
+        .nav-menu { display: flex; list-style: none; gap: 0; align-items: stretch; margin: 0; padding: 0; }
+        .nav-menu > li { display: flex; align-items: stretch; }
+        .nav-menu > li > a { display: flex; align-items: center; padding: 0 1.25rem; text-decoration: none; color: rgba(255,255,255,0.85) !important; font-weight: 500; font-size: 0.92rem; transition: all 0.2s ease; border-bottom: 3px solid transparent; white-space: nowrap; }
+        .nav-menu > li > a:hover, .nav-menu > li > a.active { color: #ffffff !important; background: rgba(255,255,255,0.1); border-bottom-color: #d4a574; }
+        .dropdown { position: relative; }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: #1a472a; border-top: 3px solid #d4a574; box-shadow: 0 8px 30px rgba(0,0,0,0.25); border-radius: 0 0 10px 10px; min-width: 200px; list-style: none; padding: 0.5rem 0; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: all 0.2s ease; z-index: 999; }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu li a { display: block; padding: 0.65rem 1.25rem; color: rgba(255,255,255,0.85) !important; text-decoration: none; font-size: 0.9rem; transition: all 0.2s ease; }
+        .dropdown-menu li a:hover { background: rgba(255,255,255,0.1); color: #ffffff !important; padding-left: 1.6rem; }
+        .mobile-toggle { display: none; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 0.5rem 0.75rem; color: white; font-size: 1.2rem; cursor: pointer; align-self: center; }
+/* old mobile nav @media removed — see mobile-improvements.css */
+
+    </style>
+    <link rel="stylesheet" href="mobile-improvements.css">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <div class="logo-icon"><img src="images/Logo/altiga.png" alt="Altiga Logo" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
+            <div class="logo-text">
+                <span class="logo-main">Altiga Agri</span>
+                <span class="logo-sub">Solutions (Pvt.) Ltd</span>
+            </div>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li class="dropdown">
+                <a href="products.html">Products <i class="fas fa-chevron-down" style="font-size:0.7rem;margin-left:3px;"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="products.html?category=insecticides">Insecticides</a></li>
+                    <li><a href="products.html?category=fungicides">Fungicides</a></li>
+                    <li><a href="products.html?category=weedicides">Weedicides</a></li>
+                    <li><a href="products.html?category=fertilizers">Fertilizers</a></li>
+                    <li><a href="products.html?category=micronutrients">Micronutrients</a></li>
+                    <li><a href="products.html?category=adjuvants">Adjuvants</a></li>
+                </ul>
+            </li>
+            <li><a href="crops.html" class="active">Crop Solutions</a></li>
+            <li><a href="dealers.html">Dealer Locator</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="page-header">
+    <div class="page-header-content">
+        <span class="page-tag"><i class="fas fa-seedling"></i> Tailored Solutions</span>
+        <h1>Crop Protection Solutions</h1>
+        <p>Specialized programs for Pakistan's major crops — click any crop card to explore pests, diseases, and recommended products</p>
+        <nav class="breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fas fa-chevron-right" style="font-size:0.65rem;"></i>
+            <span>Crop Solutions</span>
+        </nav>
+    </div>
+</section>
+
+<div class="crop-filter-bar">
+    <div class="crop-filter-inner">
+        <button class="crop-pill active" data-crop="all"><i class="fas fa-th"></i> All Crops</button>
+        <button class="crop-pill" data-crop="apple"><span>🍎</span> Apple</button>
+        <button class="crop-pill" data-crop="grapes"><span>🍇</span> Grapes</button>
+        <button class="crop-pill" data-crop="pomegranate"><span>🌿</span> Pomegranate</button>
+        <button class="crop-pill" data-crop="cotton"><span>🌱</span> Cotton</button>
+        <button class="crop-pill" data-crop="wheat"><span>🌾</span> Wheat</button>
+        <button class="crop-pill" data-crop="vegetables"><span>🥦</span> Vegetables</button>
+        <button class="crop-pill" data-crop="potato"><span>🥔</span> Potato</button>
+        <button class="crop-pill" data-crop="rice"><span>🍚</span> Rice</button>
+    </div>
+</div>
+
+<div class="container">
+<section class="crop-grid-section">
+<div class="crops-grid" id="cropsGrid">
+
+<!-- APPLE -->
+<div class="crop-card" data-crop="apple" id="card-apple">
+    <div class="crop-card-thumb">
+        <img src="images/CROPS/Apple/apple.jpg" alt="Apple Orchard">
+        <div class="crop-thumb-overlay"></div>
+        <div class="crop-thumb-meta">
+            <span class="crop-thumb-title">Apple</span>
+            <span class="crop-thumb-badge">Premium Fruit</span>
+        </div>
+    </div>
+    <div class="crop-card-header">
+        <div class="crop-header-left">
+            <div class="crop-icon-circle"><i class="fas fa-apple-alt"></i></div>
+            <div><div class="crop-card-name">Apple</div><div class="crop-card-subtitle">Orchard Management</div></div>
+        </div>
+        <div class="expand-btn"><i class="fas fa-plus"></i></div>
+    </div>
+    <div class="crop-seasons">
+        <span class="season-chip"><i class="fas fa-sun"></i> Growing: Mar–May</span>
+        <span class="season-chip"><i class="fas fa-apple-alt"></i> Harvest: Jun–Sep</span>
+    </div>
+    <div class="crop-card-summary">Year-round orchard management for premium quality fruit. Codling Moth, Scab &amp; Mildew control for export-quality fruit production.</div>
+    <div class="crop-detail">
+        <div class="detail-grid">
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-bug"></i> Common Pests</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Codling Moth</strong><span>Larvae bore into fruit causing deep entry holes and internal damage</span></div>
+                    <div class="detail-item"><strong>Woolly Aphids</strong><span>Attack trunk and branches, causing galls and weakening tree structure</span></div>
+                    <div class="detail-item"><strong>Spider Mites</strong><span>Cause leaf discoloration, bronzing, and significant yield reduction</span></div>
+                    <div class="detail-item"><strong>Apple Sawfly</strong><span>Creates scarring and deformation on developing fruits</span></div>
+                </div>
+            </div>
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-leaf"></i> Common Diseases</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Powdery Mildew</strong><span>White powdery coating on leaves, shoots, and fruits reducing quality</span></div>
+                    <div class="detail-item"><strong>Apple Scab</strong><span>Olive-brown spots on fruits and leaves, leading to premature drop</span></div>
+                    <div class="detail-item"><strong>Cedar-Apple Rust</strong><span>Orange-yellow spots on leaves and fruit, requiring alternate host management</span></div>
+                    <div class="detail-item"><strong>Fire Blight</strong><span>Bacterial disease causing branch and blossom dieback, rapid spread</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="products-rec">
+            <div class="products-rec-title"><i class="fas fa-flask"></i> Recommended Products</div>
+            <div class="products-rec-grid">
+                <div class="rec-card">
+                    <div class="rec-card-type pest"><i class="fas fa-shield-alt"></i> Pest Control</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Lambada" class="product-link-chip">Lambada</a>
+                        <a href="products.html?search=Ally" class="product-link-chip">Ally</a>
+                        <a href="products.html?search=Lufox" class="product-link-chip">Lufox</a>
+                        <a href="products.html?search=Revenant" class="product-link-chip">Revenant</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type disease"><i class="fas fa-shield-virus"></i> Disease Management</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Evole" class="product-link-chip">Evole</a>
+                        <a href="products.html?search=Eminent-XL" class="product-link-chip">Eminent-XL</a>
+                        <a href="products.html?search=Castra" class="product-link-chip">Castra</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type nutrition"><i class="fas fa-seedling"></i> Nutrition &amp; Quality</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Oro-Cal" class="product-link-chip">Oro-Cal</a>
+                        <a href="products.html?search=Sangral+High-K" class="product-link-chip">Sangral High-K</a>
+                        <a href="products.html?search=Borofix" class="product-link-chip">Borofix</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="best-practices">
+            <div class="best-practices-title"><i class="fas fa-check-circle"></i> Best Management Practices</div>
+            <div class="practices-grid">
+                <div class="practice-item"><i class="fas fa-check"></i> Apply protective sprays every 10–14 days during active growing season</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Rotate chemical groups to prevent pest and disease resistance buildup</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Apply calcium sprays during fruit development to prevent bitter pit</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Maintain strict orchard hygiene by removing fallen leaves and fruits</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Monitor pest populations using pheromone traps for early detection</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Prune for optimal light penetration and air circulation</div>
+            </div>
+        </div>
+        <button class="close-detail-btn"><i class="fas fa-chevron-up"></i> Close Details</button>
+    </div>
+</div>
+
+<!-- GRAPES -->
+<div class="crop-card" data-crop="grapes" id="card-grapes">
+    <div class="crop-card-thumb">
+        <img src="images/CROPS/Grapes/grapes.jpg" alt="Grape Vineyard">
+        <div class="crop-thumb-overlay"></div>
+        <div class="crop-thumb-meta">
+            <span class="crop-thumb-title">Grapes</span>
+            <span class="crop-thumb-badge">High Value</span>
+        </div>
+    </div>
+    <div class="crop-card-header">
+        <div class="crop-header-left">
+            <div class="crop-icon-circle"><i class="fas fa-wine-glass-alt"></i></div>
+            <div><div class="crop-card-name">Grapes</div><div class="crop-card-subtitle">Vineyard Management</div></div>
+        </div>
+        <div class="expand-btn"><i class="fas fa-plus"></i></div>
+    </div>
+    <div class="crop-seasons">
+        <span class="season-chip"><i class="fas fa-sun"></i> Growing: Feb–Apr</span>
+        <span class="season-chip"><i class="fas fa-wine-glass"></i> Harvest: Jul–Oct</span>
+    </div>
+    <div class="crop-card-summary">Premium vineyard management for table grapes. Powdery &amp; Downy Mildew management for premium yield and quality.</div>
+    <div class="crop-detail">
+        <div class="detail-grid">
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-bug"></i> Common Pests</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Grape Berry Moth</strong><span>Larvae feed on berries causing webbing and fungal infections</span></div>
+                    <div class="detail-item"><strong>Thrips</strong><span>Scar flowers and developing fruits, reducing marketable yield</span></div>
+                    <div class="detail-item"><strong>Spider Mites</strong><span>Cause leaf bronzing, reduced photosynthesis, and quality loss</span></div>
+                    <div class="detail-item"><strong>Leafhoppers</strong><span>Yellowing of leaves and potential virus transmission vectors</span></div>
+                </div>
+            </div>
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-leaf"></i> Common Diseases</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Powdery Mildew</strong><span>Most critical fungal disease affecting leaves, stems, and fruit quality</span></div>
+                    <div class="detail-item"><strong>Downy Mildew</strong><span>Yellow angular spots on leaves and fruit rot during wet conditions</span></div>
+                    <div class="detail-item"><strong>Anthracnose</strong><span>Brown spots on fruits and shoots, causing significant yield loss</span></div>
+                    <div class="detail-item"><strong>Black Rot</strong><span>Causes grape mummification and requires strict sanitation</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="products-rec">
+            <div class="products-rec-title"><i class="fas fa-flask"></i> Recommended Products</div>
+            <div class="products-rec-grid">
+                <div class="rec-card">
+                    <div class="rec-card-type pest"><i class="fas fa-shield-alt"></i> Pest Control</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Bazuka" class="product-link-chip">Bazuka</a>
+                        <a href="products.html?search=Monarca" class="product-link-chip">Monarca</a>
+                        <a href="products.html?search=Lufox" class="product-link-chip">Lufox</a>
+                        <a href="products.html?search=Curiosity" class="product-link-chip">Curiosity</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type disease"><i class="fas fa-shield-virus"></i> Disease Management</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Sulfultra" class="product-link-chip">Sulfultra</a>
+                        <a href="products.html?search=Evole" class="product-link-chip">Evole</a>
+                        <a href="products.html?search=Metrabin" class="product-link-chip">Metrabin</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type nutrition"><i class="fas fa-seedling"></i> Nutrition Program</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Sangral+High-K" class="product-link-chip">Sangral High-K</a>
+                        <a href="products.html?search=Boronium" class="product-link-chip">Boronium</a>
+                        <a href="products.html?search=Cotin-P" class="product-link-chip">Cotin-P</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="best-practices">
+            <div class="best-practices-title"><i class="fas fa-check-circle"></i> Best Management Practices</div>
+            <div class="practices-grid">
+                <div class="practice-item"><i class="fas fa-check"></i> Conduct weekly mildew monitoring starting from March bud break</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Prune vines to improve air circulation and sunlight penetration</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Apply potassium-rich fertilizers to enhance sugar content and color</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Perform cluster thinning to improve fruit size and quality</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Avoid pesticide applications during flowering to protect pollinators</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Implement drip irrigation to reduce humidity and disease pressure</div>
+            </div>
+        </div>
+        <button class="close-detail-btn"><i class="fas fa-chevron-up"></i> Close Details</button>
+    </div>
+</div>
+
+<!-- POMEGRANATE -->
+<div class="crop-card" data-crop="pomegranate" id="card-pomegranate">
+    <div class="crop-card-thumb">
+        <img src="images/CROPS/Pomegernate/Pomegranate.jpg" alt="Pomegranate">
+        <div class="crop-thumb-overlay"></div>
+        <div class="crop-thumb-meta">
+            <span class="crop-thumb-title">Pomegranate</span>
+            <span class="crop-thumb-badge">Export Grade</span>
+        </div>
+    </div>
+    <div class="crop-card-header">
+        <div class="crop-header-left">
+            <div class="crop-icon-circle"><i class="fas fa-fire"></i></div>
+            <div><div class="crop-card-name">Pomegranate</div><div class="crop-card-subtitle">High-Value Orchard</div></div>
+        </div>
+        <div class="expand-btn"><i class="fas fa-plus"></i></div>
+    </div>
+    <div class="crop-seasons">
+        <span class="season-chip"><i class="fas fa-sun"></i> Flowering: Apr–May</span>
+        <span class="season-chip"><i class="fas fa-fire"></i> Harvest: Aug–Nov</span>
+    </div>
+    <div class="crop-card-summary">High-value fruit production for export-quality pomegranate. Fruit Fly &amp; Heart Rot control for premium export-grade produce.</div>
+    <div class="crop-detail">
+        <div class="detail-grid">
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-bug"></i> Common Pests</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Fruit Fly (Bactrocera)</strong><span>Most critical pest causing internal fruit damage and export rejection</span></div>
+                    <div class="detail-item"><strong>Bark Eating Caterpillars</strong><span>Bore into trunk and branches, weakening tree structure significantly</span></div>
+                    <div class="detail-item"><strong>Scale Insects</strong><span>Suck sap causing yellowing, weakening, and sooty mold development</span></div>
+                    <div class="detail-item"><strong>Thrips</strong><span>Damage flowers and scar developing fruits reducing market value</span></div>
+                </div>
+            </div>
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-leaf"></i> Common Diseases</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Fruit Rot (Heart Rot)</strong><span>Internal decay causing significant pre and post-harvest losses</span></div>
+                    <div class="detail-item"><strong>Leaf Spot (Cercospora)</strong><span>Causes premature leaf drop and reduced tree vigor</span></div>
+                    <div class="detail-item"><strong>Anthracnose</strong><span>Flower and fruit blight affecting yield and fruit quality</span></div>
+                    <div class="detail-item"><strong>Powdery Mildew</strong><span>Affects flowers and young fruits during humid conditions</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="products-rec">
+            <div class="products-rec-title"><i class="fas fa-flask"></i> Recommended Products</div>
+            <div class="products-rec-grid">
+                <div class="rec-card">
+                    <div class="rec-card-type pest"><i class="fas fa-shield-alt"></i> Pest Control</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Conquer" class="product-link-chip">Conquer</a>
+                        <a href="products.html?search=Custodian" class="product-link-chip">Custodian</a>
+                        <a href="products.html?search=Monarca" class="product-link-chip">Monarca</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type disease"><i class="fas fa-shield-virus"></i> Disease Management</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Castra" class="product-link-chip">Castra</a>
+                        <a href="products.html?search=Aquasorb" class="product-link-chip">Aquasorb</a>
+                        <a href="products.html?search=Evole" class="product-link-chip">Evole</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type nutrition"><i class="fas fa-seedling"></i> Nutrition Program</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Oro-Cal" class="product-link-chip">Oro-Cal</a>
+                        <a href="products.html?search=Sangral+High-K" class="product-link-chip">Sangral High-K</a>
+                        <a href="products.html?search=Basfoliar" class="product-link-chip">Basfoliar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="best-practices">
+            <div class="best-practices-title"><i class="fas fa-check-circle"></i> Best Management Practices</div>
+            <div class="practices-grid">
+                <div class="practice-item"><i class="fas fa-check"></i> Install bi-weekly fruit fly monitoring traps throughout the orchard</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Maintain strict export quality through integrated pest management</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Apply calcium supplements to prevent fruit cracking and improve shelf life</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Begin preventive spray schedule from early flower bud stage</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Harvest at optimal maturity based on color development and TSS levels</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Implement bagging of fruits to reduce pest damage and improve appearance</div>
+            </div>
+        </div>
+        <button class="close-detail-btn"><i class="fas fa-chevron-up"></i> Close Details</button>
+    </div>
+</div>
+
+<!-- COTTON -->
+<div class="crop-card" data-crop="cotton" id="card-cotton">
+    <div class="crop-card-thumb">
+        <img src="images/CROPS/Cotton/Cotton.jpg" alt="Cotton Field">
+        <div class="crop-thumb-overlay"></div>
+        <div class="crop-thumb-meta">
+            <span class="crop-thumb-title">Cotton</span>
+            <span class="crop-thumb-badge">Cash Crop</span>
+        </div>
+    </div>
+    <div class="crop-card-header">
+        <div class="crop-header-left">
+            <div class="crop-icon-circle"><i class="fas fa-cloud"></i></div>
+            <div><div class="crop-card-name">Cotton</div><div class="crop-card-subtitle">Premium Fiber Crop</div></div>
+        </div>
+        <div class="expand-btn"><i class="fas fa-plus"></i></div>
+    </div>
+    <div class="crop-seasons">
+        <span class="season-chip"><i class="fas fa-sun"></i> Growing: Mar–Jun</span>
+        <span class="season-chip"><i class="fas fa-cloud"></i> Harvest: Aug–Feb</span>
+    </div>
+    <div class="crop-card-summary">High-value cash crop management for premium fiber quality. Pink Bollworm &amp; Whitefly control for maximum boll development.</div>
+    <div class="crop-detail">
+        <div class="detail-grid">
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-bug"></i> Common Pests</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Cotton Bollworms</strong><span>Most critical pest damaging squares, flowers, and developing bolls</span></div>
+                    <div class="detail-item"><strong>Whitefly (Bemisia)</strong><span>Transmits Cotton Leaf Curl Virus and causes direct feeding damage</span></div>
+                    <div class="detail-item"><strong>Jassids (Leafhoppers)</strong><span>Cause leaf curling, stunting, and reduced plant vigor</span></div>
+                    <div class="detail-item"><strong>Thrips</strong><span>Damage seedlings and flower buds, causing deformities</span></div>
+                </div>
+            </div>
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-leaf"></i> Common Diseases</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Cotton Leaf Curl Virus</strong><span>Devastating viral disease transmitted by whitefly requiring vector control</span></div>
+                    <div class="detail-item"><strong>Alternaria Leaf Spot</strong><span>Fungal disease causing defoliation and reduced photosynthesis</span></div>
+                    <div class="detail-item"><strong>Root Rot</strong><span>Soil-borne pathogens causing wilting and plant death in patches</span></div>
+                    <div class="detail-item"><strong>Boll Rot</strong><span>Fungal infection of developing bolls causing post-flowering losses</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="products-rec">
+            <div class="products-rec-title"><i class="fas fa-flask"></i> Recommended Products</div>
+            <div class="products-rec-grid">
+                <div class="rec-card">
+                    <div class="rec-card-type pest"><i class="fas fa-shield-alt"></i> Pest Control</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Ally" class="product-link-chip">Ally</a>
+                        <a href="products.html?search=Combipro" class="product-link-chip">Combipro</a>
+                        <a href="products.html?search=Lufox" class="product-link-chip">Lufox</a>
+                        <a href="products.html?search=Revenant" class="product-link-chip">Revenant</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type disease"><i class="fas fa-shield-virus"></i> Disease Management</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Evole" class="product-link-chip">Evole</a>
+                        <a href="products.html?search=Duo-Blast" class="product-link-chip">Duo-Blast</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type nutrition"><i class="fas fa-seedling"></i> Nutrition Program</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Sangral+15-17-18" class="product-link-chip">Sangral NPK</a>
+                        <a href="products.html?search=Algas" class="product-link-chip">Algas</a>
+                        <a href="products.html?search=Turbo+Root+WG" class="product-link-chip">Turbo Root WG</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="best-practices">
+            <div class="best-practices-title"><i class="fas fa-check-circle"></i> Best Management Practices</div>
+            <div class="practices-grid">
+                <div class="practice-item"><i class="fas fa-check"></i> Monitor bollworm populations closely from July flowering stage onwards</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Use pheromone traps for tracking moth activity and timing sprays</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Rotate chemical groups to delay resistance development in pest populations</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Implement strict whitefly control from early seedling stage</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Maintain proper NPK nutrition for optimal plant health and productivity</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Remove and destroy virus-infected plants to prevent disease spread</div>
+            </div>
+        </div>
+        <button class="close-detail-btn"><i class="fas fa-chevron-up"></i> Close Details</button>
+    </div>
+</div>
+
+<!-- WHEAT -->
+<div class="crop-card" data-crop="wheat" id="card-wheat">
+    <div class="crop-card-thumb">
+        <img src="images/CROPS/Wheat/images.jpg" alt="Wheat Field">
+        <div class="crop-thumb-overlay"></div>
+        <div class="crop-thumb-meta">
+            <span class="crop-thumb-title">Wheat</span>
+            <span class="crop-thumb-badge">Staple Crop</span>
+        </div>
+    </div>
+    <div class="crop-card-header">
+        <div class="crop-header-left">
+            <div class="crop-icon-circle"><i class="fas fa-seedling"></i></div>
+            <div><div class="crop-card-name">Wheat</div><div class="crop-card-subtitle">Grain Crop Management</div></div>
+        </div>
+        <div class="expand-btn"><i class="fas fa-plus"></i></div>
+    </div>
+    <div class="crop-seasons">
+        <span class="season-chip"><i class="fas fa-seedling"></i> Sowing: Oct–Nov</span>
+        <span class="season-chip"><i class="fas fa-sun"></i> Harvest: Apr–May</span>
+    </div>
+    <div class="crop-card-summary">Comprehensive grain crop management for maximum yield. Rust &amp; Mildew disease management for a bumper harvest.</div>
+    <div class="crop-detail">
+        <div class="detail-grid">
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-bug"></i> Common Pests</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Pink Stem Borer</strong><span>Causes dead hearts in tillers and white ears in mature plants</span></div>
+                    <div class="detail-item"><strong>Armyworms</strong><span>Defoliate plants and damage developing grain heads rapidly</span></div>
+                    <div class="detail-item"><strong>Grasshoppers</strong><span>Cause significant early season damage to seedling crops</span></div>
+                    <div class="detail-item"><strong>Aphids</strong><span>Sap feeding causes yellowing and transmits viral diseases</span></div>
+                </div>
+            </div>
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-leaf"></i> Common Diseases</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Yellow Rust (Stripe Rust)</strong><span>Most damaging disease causing severe yield losses in cool weather</span></div>
+                    <div class="detail-item"><strong>Powdery Mildew</strong><span>Occurs during winter and spring, affecting photosynthetic capacity</span></div>
+                    <div class="detail-item"><strong>Spot Blotch</strong><span>Affects leaves and spikes, reducing grain filling and quality</span></div>
+                    <div class="detail-item"><strong>Loose Smut</strong><span>Seed-borne disease replacing grains with black fungal spores</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="products-rec">
+            <div class="products-rec-title"><i class="fas fa-flask"></i> Recommended Products</div>
+            <div class="products-rec-grid">
+                <div class="rec-card">
+                    <div class="rec-card-type pest"><i class="fas fa-shield-alt"></i> Pest Control</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Chloral" class="product-link-chip">Chloral</a>
+                        <a href="products.html?search=Fixor" class="product-link-chip">Fixor</a>
+                        <a href="products.html?search=Custodian" class="product-link-chip">Custodian</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type disease"><i class="fas fa-shield-virus"></i> Disease Management</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Eminent-XL" class="product-link-chip">Eminent-XL</a>
+                        <a href="products.html?search=Castra" class="product-link-chip">Castra</a>
+                        <a href="products.html?search=Vindra" class="product-link-chip">Vindra</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type weed"><i class="fas fa-cut"></i> Weed Control</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Tonale" class="product-link-chip">Tonale</a>
+                        <a href="products.html?search=Encounter" class="product-link-chip">Encounter</a>
+                        <a href="products.html?search=Tri-Ultra" class="product-link-chip">Tri-Ultra</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="best-practices">
+            <div class="best-practices-title"><i class="fas fa-check-circle"></i> Best Management Practices</div>
+            <div class="practices-grid">
+                <div class="practice-item"><i class="fas fa-check"></i> Scout fields weekly for rust diseases, especially during cool humid weather</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Apply fungicides immediately at first appearance of rust pustules</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Plant resistant varieties suited to local environmental conditions</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Implement proper crop rotation to break disease and pest cycles</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Control broadleaf weeds early to reduce competition and disease hosts</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Monitor soil moisture and apply irrigation during critical growth stages</div>
+            </div>
+        </div>
+        <button class="close-detail-btn"><i class="fas fa-chevron-up"></i> Close Details</button>
+    </div>
+</div>
+
+<!-- VEGETABLES -->
+<div class="crop-card" data-crop="vegetables" id="card-vegetables">
+    <div class="crop-card-thumb">
+        <img src="images/CROPS/Vegetables/vegetables.jpg" alt="Vegetable Farm">
+        <div class="crop-thumb-overlay"></div>
+        <div class="crop-thumb-meta">
+            <span class="crop-thumb-title">Vegetables</span>
+            <span class="crop-thumb-badge">Year-Round</span>
+        </div>
+    </div>
+    <div class="crop-card-header">
+        <div class="crop-header-left">
+            <div class="crop-icon-circle"><i class="fas fa-carrot"></i></div>
+            <div><div class="crop-card-name">Vegetables</div><div class="crop-card-subtitle">Diverse Vegetable Systems</div></div>
+        </div>
+        <div class="expand-btn"><i class="fas fa-plus"></i></div>
+    </div>
+    <div class="crop-seasons">
+        <span class="season-chip"><i class="fas fa-sun"></i> Spring: Feb–May</span>
+        <span class="season-chip"><i class="fas fa-leaf"></i> Fall: Aug–Dec</span>
+    </div>
+    <div class="crop-card-summary">Diverse vegetable production systems for year-round market supply. Whitefly, mite &amp; blight management for fresh produce quality.</div>
+    <div class="crop-detail">
+        <div class="detail-grid">
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-bug"></i> Common Pests</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Whitefly (Bemisia tabaci)</strong><span>Most critical pest transmitting viruses and causing direct damage</span></div>
+                    <div class="detail-item"><strong>Spider Mites</strong><span>Cause leaf damage, defoliation, and reduced fruit quality</span></div>
+                    <div class="detail-item"><strong>Aphids</strong><span>Sap feeding damage and vector for multiple viral diseases</span></div>
+                    <div class="detail-item"><strong>Leaf Miners</strong><span>Tunnel through leaves reducing photosynthetic area and marketability</span></div>
+                </div>
+            </div>
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-leaf"></i> Common Diseases</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Early &amp; Late Blight</strong><span>Devastating diseases affecting potato and tomato causing defoliation</span></div>
+                    <div class="detail-item"><strong>Damping Off</strong><span>Seedling stage disease causing collapse and death of young plants</span></div>
+                    <div class="detail-item"><strong>Powdery Mildew</strong><span>Affects leaves and fruits of cucurbits and other vegetables</span></div>
+                    <div class="detail-item"><strong>Bacterial Leaf Spot</strong><span>Causes spotting on leaves and fruits reducing market value</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="products-rec">
+            <div class="products-rec-title"><i class="fas fa-flask"></i> Recommended Products</div>
+            <div class="products-rec-grid">
+                <div class="rec-card">
+                    <div class="rec-card-type pest"><i class="fas fa-shield-alt"></i> Pest Control</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Magicate" class="product-link-chip">Magicate</a>
+                        <a href="products.html?search=Revenant" class="product-link-chip">Revenant</a>
+                        <a href="products.html?search=Bazuka" class="product-link-chip">Bazuka</a>
+                        <a href="products.html?search=Monarca" class="product-link-chip">Monarca</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type disease"><i class="fas fa-shield-virus"></i> Disease Management</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Aquasorb" class="product-link-chip">Aquasorb</a>
+                        <a href="products.html?search=Metrabin" class="product-link-chip">Metrabin</a>
+                        <a href="products.html?search=Evole" class="product-link-chip">Evole</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type nutrition"><i class="fas fa-seedling"></i> Nutrition Program</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Basfoliar" class="product-link-chip">Basfoliar</a>
+                        <a href="products.html?search=Sangral+High-N" class="product-link-chip">Sangral High-N</a>
+                        <a href="products.html?search=Algas" class="product-link-chip">Algas</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="best-practices">
+            <div class="best-practices-title"><i class="fas fa-check-circle"></i> Best Management Practices</div>
+            <div class="practices-grid">
+                <div class="practice-item"><i class="fas fa-check"></i> Conduct weekly pest monitoring using yellow sticky traps and scouting</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Alternate product groups to prevent resistance development in pest populations</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Ensure thorough spray coverage on all leaf surfaces including undersides</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Always use appropriate personal protective equipment during applications</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Strictly observe pre-harvest intervals for food safety compliance</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Implement crop rotation to break pest and disease cycles between seasons</div>
+            </div>
+        </div>
+        <button class="close-detail-btn"><i class="fas fa-chevron-up"></i> Close Details</button>
+    </div>
+</div>
+
+<!-- POTATO -->
+<div class="crop-card" data-crop="potato" id="card-potato">
+    <div class="crop-card-thumb">
+        <img src="images/CROPS/potato/potato.jpg" alt="Potato Harvest">
+        <div class="crop-thumb-overlay"></div>
+        <div class="crop-thumb-meta">
+            <span class="crop-thumb-title">Potato</span>
+            <span class="crop-thumb-badge">Tuber Crop</span>
+        </div>
+    </div>
+    <div class="crop-card-header">
+        <div class="crop-header-left">
+            <div class="crop-icon-circle"><i class="fas fa-cube"></i></div>
+            <div><div class="crop-card-name">Potato</div><div class="crop-card-subtitle">Intensive Tuber Crop</div></div>
+        </div>
+        <div class="expand-btn"><i class="fas fa-plus"></i></div>
+    </div>
+    <div class="crop-seasons">
+        <span class="season-chip"><i class="fas fa-sun"></i> Spring: Feb–Apr</span>
+        <span class="season-chip"><i class="fas fa-leaf"></i> Fall: Aug–Nov</span>
+    </div>
+    <div class="crop-card-summary">Intensive tuber crop management for high-quality production and storage. Late Blight &amp; Early Blight management for quality tubers.</div>
+    <div class="crop-detail">
+        <div class="detail-grid">
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-bug"></i> Common Pests</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Potato Tuber Moth</strong><span>Larvae mine leaves and tubers causing major storage losses</span></div>
+                    <div class="detail-item"><strong>Aphids</strong><span>Transmit viral diseases including PVY and leaf roll virus</span></div>
+                    <div class="detail-item"><strong>Whitefly</strong><span>Cause direct damage and vector for viral diseases</span></div>
+                    <div class="detail-item"><strong>Cutworms</strong><span>Attack emerging sprouts and young seedlings at soil level</span></div>
+                </div>
+            </div>
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-leaf"></i> Common Diseases</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Late Blight</strong><span>Most destructive disease causing rapid defoliation and tuber rot</span></div>
+                    <div class="detail-item"><strong>Early Blight</strong><span>Leaf spotting and defoliation reducing yield and tuber size</span></div>
+                    <div class="detail-item"><strong>Verticillium Wilt</strong><span>Vascular disease causing wilting and early plant death</span></div>
+                    <div class="detail-item"><strong>Common Scab</strong><span>Soil-borne disease causing tuber deformity and market rejection</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="products-rec">
+            <div class="products-rec-title"><i class="fas fa-flask"></i> Recommended Products</div>
+            <div class="products-rec-grid">
+                <div class="rec-card">
+                    <div class="rec-card-type pest"><i class="fas fa-shield-alt"></i> Pest Control</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Custodian" class="product-link-chip">Custodian</a>
+                        <a href="products.html?search=Ally" class="product-link-chip">Ally</a>
+                        <a href="products.html?search=Chloral" class="product-link-chip">Chloral</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type disease"><i class="fas fa-shield-virus"></i> Disease Management</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Metrabin" class="product-link-chip">Metrabin</a>
+                        <a href="products.html?search=Aquasorb" class="product-link-chip">Aquasorb</a>
+                        <a href="products.html?search=Duo-Blast" class="product-link-chip">Duo-Blast</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type nutrition"><i class="fas fa-seedling"></i> Nutrition Program</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Sangral+High-N" class="product-link-chip">Sangral High-N</a>
+                        <a href="products.html?search=Cotin-P" class="product-link-chip">Cotin-P</a>
+                        <a href="products.html?search=Armonika" class="product-link-chip">Armonika</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="best-practices">
+            <div class="best-practices-title"><i class="fas fa-check-circle"></i> Best Management Practices</div>
+            <div class="practices-grid">
+                <div class="practice-item"><i class="fas fa-check"></i> Always plant certified disease-free seed potatoes from reputable sources</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Begin protective blight sprays from 6-week crop stage before symptoms appear</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Monitor fields weekly for disease symptoms, especially during wet periods</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Maintain optimal soil moisture; avoid over-irrigation that favors blight</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Practice proper tuber handling and storage to minimize bruising and rot</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Implement long crop rotations to reduce soil-borne pathogen buildup</div>
+            </div>
+        </div>
+        <button class="close-detail-btn"><i class="fas fa-chevron-up"></i> Close Details</button>
+    </div>
+</div>
+
+<!-- RICE -->
+<div class="crop-card" data-crop="rice" id="card-rice">
+    <div class="crop-card-thumb">
+        <img src="images/CROPS/RIce/Rice.jpg" alt="Rice Paddy Field">
+        <div class="crop-thumb-overlay"></div>
+        <div class="crop-thumb-meta">
+            <span class="crop-thumb-title">Rice</span>
+            <span class="crop-thumb-badge">Basmati Quality</span>
+        </div>
+    </div>
+    <div class="crop-card-header">
+        <div class="crop-header-left">
+            <div class="crop-icon-circle"><i class="fas fa-water"></i></div>
+            <div><div class="crop-card-name">Rice</div><div class="crop-card-subtitle">Premium Paddy Crop</div></div>
+        </div>
+        <div class="expand-btn"><i class="fas fa-plus"></i></div>
+    </div>
+    <div class="crop-seasons">
+        <span class="season-chip"><i class="fas fa-seedling"></i> Sowing: May–Jun</span>
+        <span class="season-chip"><i class="fas fa-sun"></i> Harvest: Oct–Nov</span>
+    </div>
+    <div class="crop-card-summary">Premium basmati rice production with integrated pest management. Stem Borer &amp; Blast protection for premium harvest quality.</div>
+    <div class="crop-detail">
+        <div class="detail-grid">
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-bug"></i> Common Pests</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Yellow Stem Borer</strong><span>Causes dead hearts in vegetative stage and white ears at maturity</span></div>
+                    <div class="detail-item"><strong>Leaf Folder</strong><span>Larvae fold leaves and feed inside, reducing photosynthetic area</span></div>
+                    <div class="detail-item"><strong>Brown Planthopper</strong><span>Sap feeder causing hopperburn and virus transmission</span></div>
+                    <div class="detail-item"><strong>Rice Hispa</strong><span>Scrapes leaf tissue causing white patches and reduced growth</span></div>
+                </div>
+            </div>
+            <div class="detail-panel">
+                <div class="detail-panel-title"><i class="fas fa-leaf"></i> Common Diseases</div>
+                <div class="detail-items">
+                    <div class="detail-item"><strong>Rice Blast</strong><span>Most destructive fungal disease affecting leaves, neck, and panicles</span></div>
+                    <div class="detail-item"><strong>Sheath Blight</strong><span>Causes stem rot and lodging, reducing grain filling significantly</span></div>
+                    <div class="detail-item"><strong>Bacterial Leaf Blight</strong><span>Kresek phase in seedlings and leaf wilting in mature plants</span></div>
+                    <div class="detail-item"><strong>False Smut</strong><span>Replaces grains with orange spore balls reducing yield and quality</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="products-rec">
+            <div class="products-rec-title"><i class="fas fa-flask"></i> Recommended Products</div>
+            <div class="products-rec-grid">
+                <div class="rec-card">
+                    <div class="rec-card-type pest"><i class="fas fa-shield-alt"></i> Pest Control</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Chloral" class="product-link-chip">Chloral</a>
+                        <a href="products.html?search=Fixor" class="product-link-chip">Fixor</a>
+                        <a href="products.html?search=Monarca" class="product-link-chip">Monarca</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type disease"><i class="fas fa-shield-virus"></i> Disease Management</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Vindra" class="product-link-chip">Vindra</a>
+                        <a href="products.html?search=Castra" class="product-link-chip">Castra</a>
+                        <a href="products.html?search=Aquasorb" class="product-link-chip">Aquasorb</a>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-type nutrition"><i class="fas fa-seedling"></i> Nutrition Program</div>
+                    <div class="rec-products">
+                        <a href="products.html?search=Sangral+High-N" class="product-link-chip">Sangral High-N</a>
+                        <a href="products.html?search=Sangral+High-K" class="product-link-chip">Sangral High-K</a>
+                        <a href="products.html?search=Sangral+Zn" class="product-link-chip">Sangral Zn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="best-practices">
+            <div class="best-practices-title"><i class="fas fa-check-circle"></i> Best Management Practices</div>
+            <div class="practices-grid">
+                <div class="practice-item"><i class="fas fa-check"></i> Monitor stem borer activity from tillering stage using light traps</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Apply preventive fungicides for blast control before onset of monsoon</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Maintain proper water depth in field to suppress weed growth</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Apply balanced fertilizer based on soil test recommendations</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Harvest at 20% moisture content to minimize grain breakage</div>
+                <div class="practice-item"><i class="fas fa-check"></i> Drain field 10–14 days before harvest to facilitate mechanized harvesting</div>
+            </div>
+        </div>
+        <button class="close-detail-btn"><i class="fas fa-chevron-up"></i> Close Details</button>
+    </div>
+</div>
+
+</div><!-- /crops-grid -->
+</section>
+</div>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="logo" style="color:white;">
+                <div class="logo-icon"><img src="images/Logo/altiga.png" alt="Altiga Logo" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
+                <div class="logo-text"><span class="logo-main">Altiga Agri</span><span class="logo-sub">Solutions (Pvt.) Ltd</span></div>
+            </a>
+            <p>Leading Pakistan's agricultural transformation with innovative crop protection solutions and sustainable farming practices.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/923058366461"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="crops.html">Crop Solutions</a></li>
+                <li><a href="dealers.html">Dealer Locator</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Products</h4>
+            <ul>
+                <li><a href="products.html?category=insecticides">Insecticides</a></li>
+                <li><a href="products.html?category=fungicides">Fungicides</a></li>
+                <li><a href="products.html?category=weedicides">Weedicides</a></li>
+                <li><a href="products.html?category=fertilizers">Fertilizers</a></li>
+                <li><a href="products.html?category=micronutrients">Micronutrients</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Contact Info</h4>
+            <ul class="contact-info">
+                <li><i class="fas fa-map-marker-alt"></i><span>Eastern Bypass Industrial Zone Plot No 4, Swat House, Quetta, Balochistan</span></li>
+                <li><i class="fas fa-phone"></i><span>+92 300 9456789</span></li>
+                <li><i class="fas fa-envelope"></i><span>info@altigaagri.com</span></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Altiga Agri Solutions (Pvt.) Ltd. All rights reserved.</p>
+        <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+</footer>
+
+<script>
+    // Mobile nav handled by mobile-improvements.js
+
+    // Expand/collapse cards
+    document.querySelectorAll('.crop-card').forEach(card => {
+        card.querySelector('.crop-card-header').addEventListener('click', () => toggle(card));
+        card.querySelector('.crop-card-thumb').addEventListener('click', () => toggle(card));
+        const cb = card.querySelector('.close-detail-btn');
+        if (cb) cb.addEventListener('click', e => { e.stopPropagation(); collapse(card); });
+    });
+
+    function toggle(card) {
+        card.classList.contains('expanded') ? collapse(card) : expand(card);
+    }
+    function expand(card) {
+        document.querySelectorAll('.crop-card.expanded').forEach(c => { if (c !== card) collapse(c); });
+        card.classList.add('expanded');
+        setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+    }
+    function collapse(card) { card.classList.remove('expanded'); }
+
+    // Filter pills
+    document.querySelectorAll('.crop-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+            document.querySelectorAll('.crop-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            const f = pill.getAttribute('data-crop');
+            document.querySelectorAll('.crop-card').forEach(card => {
+                if (f === 'all' || card.getAttribute('data-crop') === f) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                    card.classList.remove('expanded');
+                }
+            });
+        });
+    });
+
+    // Hash deep link
+    function handleHash() {
+        const h = window.location.hash.replace('#', '');
+        if (h) { const t = document.getElementById('card-' + h); if (t) expand(t); }
+    }
+    window.addEventListener('load', handleHash);
+    window.addEventListener('hashchange', handleHash);
+</script>
+    <script src="mobile-improvements.js"></script>
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Altiga Agri Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .navbar { background: #1a472a !important; box-shadow: 0 2px 20px rgba(0,0,0,0.3) !important; padding: 0 !important; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: stretch; min-height: 68px; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: #ffffff !important; padding: 0.75rem 0; }
+        .logo-icon { width: 42px; height: 42px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .logo-main { font-weight: 800; font-size: 1.15rem; color: #ffffff; line-height: 1.2; }
+        .logo-sub { font-size: 0.72rem; color: rgba(255,255,255,0.75); font-weight: 400; }
+        .nav-menu { display: flex; list-style: none; gap: 0; align-items: stretch; margin: 0; padding: 0; }
+        .nav-menu > li { display: flex; align-items: stretch; }
+        .nav-menu > li > a { display: flex; align-items: center; padding: 0 1.25rem; text-decoration: none; color: rgba(255,255,255,0.85) !important; font-weight: 500; font-size: 0.92rem; letter-spacing: 0.01em; transition: all 0.2s ease; border-bottom: 3px solid transparent; white-space: nowrap; }
+        .nav-menu > li > a:hover, .nav-menu > li > a.active { color: #ffffff !important; background: rgba(255,255,255,0.1); border-bottom-color: #d4a574; }
+        .dropdown { position: relative; }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: #1a472a; border-top: 3px solid #d4a574; box-shadow: 0 8px 30px rgba(0,0,0,0.25); border-radius: 0 0 10px 10px; min-width: 200px; list-style: none; padding: 0.5rem 0; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: all 0.2s ease; z-index: 999; }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu li a { display: block; padding: 0.65rem 1.25rem; color: rgba(255,255,255,0.85) !important; text-decoration: none; font-size: 0.9rem; transition: all 0.2s ease; }
+        .dropdown-menu li a:hover { background: rgba(255,255,255,0.1); color: #ffffff !important; padding-left: 1.6rem; }
+        .mobile-toggle { display: none; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 0.5rem 0.75rem; color: white; font-size: 1.2rem; cursor: pointer; align-self: center; }
+/* old mobile nav @media removed — see mobile-improvements.css */
+
+        /* ===== MANAGEMENT TEAM ===== */
+        .management-section { background: linear-gradient(135deg, #f8fdf9 0%, #ffffff 50%, #f0f7f2 100%); padding: 5rem 0; }
+        .management-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.75rem; margin-top: 3rem; }
+        .mgmt-card { position: relative; cursor: pointer; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 28px rgba(26,71,42,0.12); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), box-shadow 0.35s ease; background: #fff; outline: none; }
+        .mgmt-card:hover, .mgmt-card:focus { transform: translateY(-10px) scale(1.03); box-shadow: 0 22px 55px rgba(26,71,42,0.22); }
+        .mgmt-img-wrap { width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative; }
+        .mgmt-avatar-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 5rem; color: white; }
+        .ceo-bg { background: linear-gradient(160deg, #0d2e1a 0%, #1a472a 40%, #2d7a4f 100%); }
+        .fin-bg { background: linear-gradient(160deg, #1a2e0d 0%, #2d4a1a 40%, #4a7a2d 100%); }
+        .md-bg { background: linear-gradient(160deg, #0d1e2e 0%, #1a3047 40%, #2d5a7a 100%); }
+        .gm-bg { background: linear-gradient(160deg, #2e1a0d 0%, #472d1a 40%, #7a4a2d 100%); }
+        .mgmt-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.4s ease; }
+        .mgmt-card:hover .mgmt-img-wrap img { transform: scale(1.08); }
+        .mgmt-card-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(0deg, rgba(10,35,18,0.97) 0%, rgba(26,71,42,0.7) 65%, transparent 100%); padding: 2rem 1.2rem 1.2rem; color: white; }
+        .mgmt-card-overlay h3 { font-size: 1rem; font-weight: 700; margin: 0 0 0.3rem 0; color: #fff; }
+        .role-badge { display: inline-block; background: #d4a574; color: #fff; font-size: 0.68rem; font-weight: 700; padding: 0.22rem 0.65rem; border-radius: 20px; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.55rem; }
+        .click-hint { font-size: 0.75rem; color: rgba(255,255,255,0.65); display: flex; align-items: center; gap: 0.4rem; margin-top: 0.4rem; }
+
+        /* ===== MODAL ===== */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(6px); z-index: 9000; display: none; align-items: center; justify-content: center; padding: 1.5rem; }
+        .modal-overlay.open { display: flex; animation: fadeIn 0.25s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-box { background: #fff; border-radius: 24px; max-width: 620px; width: 100%; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.35); animation: slideUp 0.3s cubic-bezier(0.4,0,0.2,1); position: relative; }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-header { padding: 2.5rem 2.5rem 1.5rem; color: white; display: flex; gap: 1.5rem; align-items: flex-end; position: relative; }
+        .modal-avatar { width: 90px; height: 90px; border-radius: 50%; border: 4px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: white; overflow: hidden; flex-shrink: 0; }
+        .modal-title h2 { font-size: 1.5rem; font-weight: 800; margin: 0 0 0.4rem; }
+        .modal-title .role-tag { background: rgba(255,255,255,0.25); color: #fff; font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.85rem; border-radius: 20px; display: inline-block; border: 1px solid rgba(255,255,255,0.3); }
+        .modal-close { position: absolute; top: 1rem; right: 1rem; background: rgba(255,255,255,0.2); border: none; color: white; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+        .modal-close:hover { background: rgba(255,255,255,0.35); }
+        .modal-body { padding: 2rem 2.5rem 2.5rem; }
+        .modal-body p { color: #444; line-height: 1.85; margin: 0 0 1rem; font-size: 0.97rem; }
+        .modal-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+        .modal-meta-item { background: #f0f7f2; border: 1px solid #b8d9c2; border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.82rem; color: #1a472a; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; }
+
+        @media (max-width: 900px) { .management-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 540px) {
+            .management-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+            .mgmt-avatar-placeholder { font-size: 3rem; }
+            .modal-header { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; }
+            .modal-body { padding: 1.5rem; }
+        }
+    </style>
+    <link rel="stylesheet" href="mobile-improvements.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <img src="images/Logo/altiga.png" alt="Altiga Logo" style="width:100%;height:100%;object-fit:contain;border-radius:8px;">
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">Altiga Agri</span>
+                    <span class="logo-sub">Solutions (Pvt.) Ltd</span>
+                </div>
+            </a>
+            <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li class="dropdown">
+                    <a href="products.html">Products <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=insecticides">Insecticides</a></li>
+                        <li><a href="products.html?category=fungicides">Fungicides</a></li>
+                        <li><a href="products.html?category=weedicides">Weedicides</a></li>
+                        <li><a href="products.html?category=fertilizers">Fertilizers</a></li>
+                        <li><a href="products.html?category=micronutrients">Micronutrients</a></li>
+                        <li><a href="products.html?category=adjuvants">Adjuvants</a></li>
+                    </ul>
+                </li>
+                <li><a href="crops.html">Crop Solutions</a></li>
+                <li><a href="dealers.html">Dealer Locator</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>About Us</h1>
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>About Us</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ===== MANAGEMENT TEAM (First on page) ===== -->
+    <section class="section management-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Leadership</span>
+                <h2 class="section-title">Meet Our Management Team</h2>
+                <p class="section-subtitle">Experienced leaders driving Altiga Agri Solutions towards agricultural excellence across Pakistan and the global market.</p>
+            </div>
+
+            <div class="management-grid">
+                <div class="mgmt-card" onclick="openModal('ceo')" tabindex="0" role="button" aria-label="View CEO profile">
+                    <div class="mgmt-img-wrap">
+                        <div class="mgmt-avatar-placeholder ceo-bg">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                    </div>
+                    <div class="mgmt-card-overlay">
+                        <span class="role-badge">CEO</span>
+                        <h3>Chief Executive Officer</h3>
+                        <div class="click-hint"><i class="fas fa-info-circle"></i> Click to view profile</div>
+                    </div>
+                </div>
+
+                <div class="mgmt-card" onclick="openModal('finance')" tabindex="0" role="button" aria-label="View Director Finance profile">
+                    <div class="mgmt-img-wrap">
+                        <div class="mgmt-avatar-placeholder fin-bg">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="mgmt-card-overlay">
+                        <span class="role-badge">Director Finance</span>
+                        <h3>Director Finance</h3>
+                        <div class="click-hint"><i class="fas fa-info-circle"></i> Click to view profile</div>
+                    </div>
+                </div>
+
+                <div class="mgmt-card" onclick="openModal('md')" tabindex="0" role="button" aria-label="View Managing Director profile">
+                    <div class="mgmt-img-wrap">
+                        <div class="mgmt-avatar-placeholder md-bg">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                    </div>
+                    <div class="mgmt-card-overlay">
+                        <span class="role-badge">Managing Director</span>
+                        <h3>Managing Director</h3>
+                        <div class="click-hint"><i class="fas fa-info-circle"></i> Click to view profile</div>
+                    </div>
+                </div>
+
+                <div class="mgmt-card" onclick="openModal('gm')" tabindex="0" role="button" aria-label="View General Manager profile">
+                    <div class="mgmt-img-wrap">
+                        <div class="mgmt-avatar-placeholder gm-bg">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                    </div>
+                    <div class="mgmt-card-overlay">
+                        <span class="role-badge">General Manager</span>
+                        <h3>General Manager</h3>
+                        <div class="click-hint"><i class="fas fa-info-circle"></i> Click to view profile</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="mgmtModal" onclick="closeModalOnOverlay(event)">
+        <div class="modal-box">
+            <div class="modal-header" id="modalHeader">
+                <div class="modal-avatar" id="modalAvatar"><i class="fas fa-user-tie"></i></div>
+                <div class="modal-title">
+                    <h2 id="modalName">Name</h2>
+                    <span class="role-tag" id="modalRole">Role</span>
+                </div>
+                <button class="modal-close" onclick="closeModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p id="modalBio"></p>
+                <div class="modal-meta" id="modalMeta"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Content -->
+    <section class="section about-intro">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images">
+                    <div class="image-main">
+                        <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80" alt="Modern Agriculture">
+                    </div>
+                    <div class="image-secondary">
+                        <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?w=400&q=80" alt="Research Lab">
+                    </div>
+                    <div class="experience-badge">
+                        <span class="years">15+</span>
+                        <span class="text">Years of<br>Excellence</span>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="section-tag">Our Story</span>
+                    <h2>New Roots, Strong Vision for Pakistan's Agriculture</h2>
+                    <p>Altiga Agri Solutions (Pvt.) Ltd. is a dynamic and forward-thinking company committed to advancing Pakistan's agriculture. Backed by industry expertise and a passion for progress, we aim to deliver high-quality solutions that meet the evolving needs of modern farmers.</p>
+                    <p>Our state-of-the-art formulation and packaging plant specializes in the precise production of SC, EC, and granular pesticides—ensuring high quality and consistency in every product. We place utmost importance on honesty and integrity, building strong trust with Pakistan's farming community.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="feature-icon"><i class="fas fa-flask"></i></div>
+                            <div class="feature-text"><h4>Research &amp; Development</h4><p>Continuous innovation in crop protection</p></div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon"><i class="fas fa-industry"></i></div>
+                            <div class="feature-text"><h4>Modern Manufacturing</h4><p>ISO certified facilities</p></div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon"><i class="fas fa-users"></i></div>
+                            <div class="feature-text"><h4>Expert Team</h4><p>Agricultural specialists &amp; scientists</p></div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+                            <div class="feature-text"><h4>Farmer Support</h4><p>24/7 technical assistance</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Vision Values -->
+    <section class="section mission-vision">
+        <div class="container">
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <div class="mv-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Our Mission</h3>
+                    <p>To provide innovative, high-quality crop protection solutions that enhance agricultural productivity and sustainability across Pakistan, while maintaining the highest standards of environmental responsibility and farmer satisfaction.</p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Our Vision</h3>
+                    <p>To become Pakistan's most trusted partner in agricultural excellence, recognized for our commitment to quality, innovation, and the prosperity of farming communities throughout the nation.</p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Our Values</h3>
+                    <p>Integrity, Quality, Innovation, Sustainability, and Farmer-Centricity guide everything we do. We believe in building lasting relationships based on trust and mutual success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-award"></i></div><span class="stat-number">15+</span><span class="stat-label">Years Experience</span></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-flask"></i></div><span class="stat-number">56+</span><span class="stat-label">Products</span></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-store"></i></div><span class="stat-number">500+</span><span class="stat-label">Dealers</span></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><span class="stat-number">50K+</span><span class="stat-label">Farmers Served</span></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-map-marker-alt"></i></div><span class="stat-number">4</span><span class="stat-label">Provinces Covered</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manufacturing -->
+    <section class="section manufacturing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Facilities</span>
+                <h2 class="section-title">State-of-the-Art Manufacturing</h2>
+                <p class="section-subtitle">Precision production facilities ensuring highest quality standards</p>
+            </div>
+            <div class="manufacturing-grid">
+                <div class="manufacturing-content">
+                    <h3>Advanced Production Capabilities</h3>
+                    <p>Our manufacturing facility is equipped with modern technology for producing various pesticide formulations including:</p>
+                    <ul class="capabilities-list">
+                        <li><i class="fas fa-check-circle"></i> <strong>SC (Suspension Concentrates)</strong> – Stable, easy-to-use liquid formulations</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>EC (Emulsifiable Concentrates)</strong> – Oil-based solutions for effective pest control</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>WG (Water Dispersible Granules)</strong> – Dust-free, easy-to-measure granules</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Granular Formulations</strong> – For soil application and slow release</li>
+                    </ul>
+                    <p>Every batch undergoes rigorous quality testing to ensure consistency, efficacy, and safety.</p>
+                </div>
+                <div class="manufacturing-image">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80" alt="Manufacturing Facility">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon"><img src="images/Logo/altiga.png" alt="Altiga Logo" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
+                        <div class="logo-text"><span class="logo-main">Altiga Agri</span><span class="logo-sub">Solutions (Pvt.) Ltd</span></div>
+                    </a>
+                    <p>Leading Pakistan's agricultural transformation with innovative crop protection solutions. Committed to quality, sustainability, and farmer prosperity.</p>
+                    <div class="social-links">
+                        <a href="https://wa.me/923058366461"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="crops.html">Crop Solutions</a></li>
+                        <li><a href="dealers.html">Dealer Locator</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="products.html?category=insecticides">Insecticides</a></li>
+                        <li><a href="products.html?category=fungicides">Fungicides</a></li>
+                        <li><a href="products.html?category=weedicides">Weedicides</a></li>
+                        <li><a href="products.html?category=fertilizers">Fertilizers</a></li>
+                        <li><a href="products.html?category=micronutrients">Micronutrients</a></li>
+                        <li><a href="products.html?category=adjuvants">Adjuvants</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Eastern Bypass Industrial Zone Plot No 4, Swat House, Quetta, Balochistan</span></li>
+                        <li><i class="fas fa-phone"></i><span><a href="tel:+923058366461" style="color:inherit;">+92 305 8366461</a></span></li>
+                        <li><i class="fas fa-envelope"></i><span><a href="mailto:altigaagrisolutionsqta@gmail.com" style="color:inherit;">altigaagrisolutionsqta@gmail.com</a></span></li>
+                        <li><i class="fas fa-clock"></i><span>Mon–Sat: 9:00 AM – 6:00 PM</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Altiga Agri Solutions (Pvt.) Ltd. All rights reserved.</p>
+                <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Mobile nav handled by mobile-improvements.js
+
+        const mgmtData = {
+            ceo: {
+                name: 'Chief Executive Officer',
+                role: 'CEO – Altiga Agri Solutions',
+                icon: 'fas fa-user-tie',
+                headerBg: 'linear-gradient(135deg, #0d2e1a 0%, #1a472a 100%)',
+                bio: 'As the Chief Executive Officer of Altiga Agri Solutions (Pvt.) Ltd., our CEO brings visionary leadership and extensive experience in Pakistan\'s agricultural sector. With a deep understanding of diverse agro-climatic conditions, the CEO has been instrumental in positioning Altiga as a trusted name among farmers across Balochistan and beyond, steering the company toward multinational standards of excellence.',
+                meta: [
+                    { icon: 'fas fa-industry', label: 'Agri Industry Leader' },
+                    { icon: 'fas fa-map-marker-alt', label: 'Quetta, Balochistan' },
+                    { icon: 'fas fa-trophy', label: 'Strategic Leadership' }
+                ]
+            },
+            finance: {
+                name: 'Director Finance',
+                role: 'Director Finance – Altiga Agri Solutions',
+                icon: 'fas fa-chart-line',
+                headerBg: 'linear-gradient(135deg, #1a2e0d 0%, #2d5a1a 100%)',
+                bio: 'The Director of Finance oversees all financial operations, strategic investment planning, and fiscal governance at Altiga Agri Solutions. With deep expertise in agricultural economics and corporate finance, the Director ensures the company\'s financial robustness while fueling expansion initiatives to serve Pakistan\'s farming community at scale.',
+                meta: [
+                    { icon: 'fas fa-coins', label: 'Financial Strategy' },
+                    { icon: 'fas fa-chart-bar', label: 'Corporate Finance' },
+                    { icon: 'fas fa-shield-alt', label: 'Risk Management' }
+                ]
+            },
+            md: {
+                name: 'Managing Director',
+                role: 'Managing Director – Altiga Agri Solutions',
+                icon: 'fas fa-briefcase',
+                headerBg: 'linear-gradient(135deg, #0d1e2e 0%, #1a3047 100%)',
+                bio: 'The Managing Director leads Altiga Agri Solutions\' day-to-day operations and growth strategy. With an extensive background in agribusiness and operational management, the MD coordinates between sales, production, and research divisions to deliver world-class agrochemical solutions to Pakistani farmers with consistency, reliability, and quality assurance.',
+                meta: [
+                    { icon: 'fas fa-cogs', label: 'Operations Management' },
+                    { icon: 'fas fa-handshake', label: 'Business Development' },
+                    { icon: 'fas fa-globe', label: 'Multinational Standards' }
+                ]
+            },
+            gm: {
+                name: 'General Manager',
+                role: 'General Manager – Altiga Agri Solutions',
+                icon: 'fas fa-user-cog',
+                headerBg: 'linear-gradient(135deg, #2e1a0d 0%, #47301a 100%)',
+                bio: 'Our General Manager is the operational backbone of Altiga Agri Solutions, supervising field operations, distribution networks, and dealer relationships across all provinces of Pakistan. With strong expertise in agronomy and supply chain management, the GM ensures that Altiga\'s products reach farmers at the right time with complete technical support.',
+                meta: [
+                    { icon: 'fas fa-network-wired', label: 'Distribution Networks' },
+                    { icon: 'fas fa-leaf', label: 'Agronomy Expertise' },
+                    { icon: 'fas fa-users', label: 'Team Leadership' }
+                ]
+            }
+        };
+
+        function openModal(id) {
+            const d = mgmtData[id];
+            if (!d) return;
+            document.getElementById('modalName').textContent = d.name;
+            document.getElementById('modalRole').textContent = d.role;
+            document.getElementById('modalBio').textContent = d.bio;
+            document.getElementById('modalHeader').style.background = d.headerBg;
+            document.getElementById('modalAvatar').innerHTML = `<i class="${d.icon}"></i>`;
+            document.getElementById('modalMeta').innerHTML = d.meta.map(m =>
+                `<div class="modal-meta-item"><i class="${m.icon}"></i>${m.label}</div>`
+            ).join('');
+            document.getElementById('mgmtModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('mgmtModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOnOverlay(e) {
+            if (e.target === document.getElementById('mgmtModal')) closeModal();
+        }
+
+        document.querySelectorAll('.mgmt-card').forEach(card => {
+            card.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.click(); }
+            });
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+    <script src="mobile-improvements.js"></script>
+</body>
+</html>

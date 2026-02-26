@@ -1,0 +1,525 @@
+/* =====================================================
+   ALTIGA MOBILE IMPROVEMENTS — v4
+   Mobile only (max-width: 768px). Desktop untouched.
+   KEY FIXES:
+   - Nav drawer no longer blurry (removed backdrop-filter from overlay)
+   - Nav links fully clickable (correct z-index layering)
+   - Bottom "More" tab opens drawer properly
+   - Crops expanded card scrollable but compact, not full-screen takeover
+   ===================================================== */
+
+/* =========================================
+   MOBILE NAV DRAWER (right-side)
+   ========================================= */
+@media (max-width: 768px) {
+
+    .nav-menu {
+        position: fixed !important;
+        top: 0 !important;
+        right: -110% !important;
+        left: auto !important;
+        bottom: 0 !important;
+        width: 83vw !important;
+        max-width: 300px !important;
+        background: #1a472a !important;
+        flex-direction: column !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: -6px 0 40px rgba(0,0,0,0.5) !important;
+        transform: none !important;
+        opacity: 1 !important;
+        transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        z-index: 3001 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        display: flex !important;
+        border-left: 3px solid #d4a574 !important;
+        align-items: stretch !important;
+        pointer-events: none !important;
+    }
+    .nav-menu.active {
+        right: 0 !important;
+        pointer-events: auto !important;
+    }
+
+    .mobile-toggle {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        padding: 0 !important;
+        border-radius: 10px !important;
+        font-size: 1.15rem !important;
+        background: rgba(255,255,255,0.15) !important;
+        border: 1.5px solid rgba(255,255,255,0.3) !important;
+        color: white !important;
+        cursor: pointer !important;
+        align-self: center !important;
+        -webkit-tap-highlight-color: transparent !important;
+        z-index: 1001 !important;
+        position: relative !important;
+    }
+
+    /* OVERLAY — NO backdrop-filter blur */
+    .mobile-nav-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 3000;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .mobile-nav-overlay.open {
+        display: block;
+    }
+
+    .nav-drawer-top {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 0.9rem 1.1rem !important;
+        background: rgba(0, 0, 0, 0.28) !important;
+        border-bottom: 1px solid rgba(255,255,255,0.12) !important;
+        min-height: 60px !important;
+        flex-shrink: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .nav-drawer-brand-info {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.92rem;
+    }
+    .nav-drawer-brand-info img {
+        width: 28px;
+        height: 28px;
+        object-fit: contain;
+        border-radius: 6px;
+        background: rgba(255,255,255,0.12);
+    }
+    .nav-drawer-close-btn {
+        width: 38px;
+        height: 38px;
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.22);
+        border-radius: 8px;
+        color: #fff;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        flex-shrink: 0;
+    }
+    .nav-drawer-close-btn:active { background: rgba(255,255,255,0.3); }
+
+    .nav-menu > li {
+        display: block !important;
+        width: 100% !important;
+        border-bottom: 1px solid rgba(255,255,255,0.07) !important;
+        flex-shrink: 0 !important;
+    }
+    .nav-menu > li > a {
+        display: flex !important;
+        align-items: center !important;
+        padding: 0.95rem 1.2rem !important;
+        color: rgba(255,255,255,0.85) !important;
+        font-size: 0.97rem !important;
+        font-weight: 500 !important;
+        border: none !important;
+        border-left: 4px solid transparent !important;
+        text-decoration: none !important;
+        -webkit-tap-highlight-color: transparent !important;
+        transition: background 0.15s, border-color 0.15s !important;
+        white-space: normal !important;
+        min-height: 52px !important;
+        box-sizing: border-box !important;
+        cursor: pointer !important;
+    }
+    .nav-menu > li > a.active,
+    .nav-menu > li > a:active {
+        border-left-color: #d4a574 !important;
+        color: #fff !important;
+        background: rgba(255,255,255,0.08) !important;
+    }
+
+    .nav-menu > li.dropdown > a .fa-chevron-down {
+        margin-left: auto !important;
+        font-size: 0.68rem !important;
+        transition: transform 0.2s ease !important;
+        opacity: 0.7 !important;
+    }
+    .nav-menu > li.dropdown.open > a .fa-chevron-down {
+        transform: rotate(180deg) !important;
+    }
+
+    .dropdown-menu {
+        position: static !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        border-top: none !important;
+        background: rgba(0,0,0,0.22) !important;
+        padding: 0 !important;
+        display: none !important;
+        min-width: auto !important;
+        width: 100% !important;
+    }
+    .dropdown.open .dropdown-menu {
+        display: block !important;
+    }
+    .dropdown-menu li {
+        border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+    }
+    .dropdown-menu li a {
+        display: flex !important;
+        align-items: center !important;
+        padding: 0.82rem 1.2rem 0.82rem 2.6rem !important;
+        font-size: 0.88rem !important;
+        color: rgba(255,255,255,0.8) !important;
+        text-decoration: none !important;
+        -webkit-tap-highlight-color: transparent !important;
+        min-height: 48px !important;
+        cursor: pointer !important;
+    }
+    .dropdown-menu li a:active {
+        background: rgba(255,255,255,0.1) !important;
+        color: #fff !important;
+    }
+    .dropdown-menu li a::before {
+        content: '\203A';
+        margin-right: 0.5rem;
+        color: #d4a574;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+
+    .nav-drawer-footer {
+        margin-top: auto !important;
+        padding: 0.9rem 1.2rem !important;
+        border-top: 1px solid rgba(255,255,255,0.1) !important;
+        font-size: 0.74rem !important;
+        color: rgba(255,255,255,0.38) !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.4rem !important;
+        flex-shrink: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* =========================================
+       BOTTOM TAB BAR
+       ========================================= */
+    .mobile-tab-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #1a472a;
+        border-top: 2.5px solid #d4a574;
+        display: flex;
+        z-index: 1500;
+        box-shadow: 0 -3px 20px rgba(0,0,0,0.3);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .mobile-tab-bar a,
+    .mobile-tab-bar button {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.18rem;
+        padding: 0.5rem 0.15rem;
+        color: rgba(255,255,255,0.5);
+        text-decoration: none;
+        font-size: 0.55rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        background: none;
+        border: none;
+        font-family: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.15s;
+        min-height: 52px;
+        position: relative;
+        z-index: 1;
+    }
+    .mobile-tab-bar a i,
+    .mobile-tab-bar button i {
+        font-size: 1.15rem;
+        display: block;
+    }
+    .mobile-tab-bar a.tab-active,
+    .mobile-tab-bar a.tab-active i,
+    .mobile-tab-bar button.tab-active,
+    .mobile-tab-bar button.tab-active i {
+        color: #d4a574;
+    }
+    .mobile-tab-bar a:active i,
+    .mobile-tab-bar button:active i {
+        color: #e8b98a;
+        transform: scale(0.92);
+    }
+
+    body {
+        padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    /* =========================================
+       CROPS PAGE — FIX: no giant expand takeover
+       ========================================= */
+    .crop-filter-bar {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 0.6rem 1rem !important;
+        scrollbar-width: none !important;
+    }
+    .crop-filter-bar::-webkit-scrollbar { display: none; }
+    .crop-filter-inner {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+        width: max-content !important;
+    }
+    .crop-pill {
+        white-space: nowrap !important;
+        padding: 7px 14px !important;
+        font-size: 0.82rem !important;
+    }
+
+    .crops-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+        padding: 0 0.5rem !important;
+    }
+
+    .crop-card {
+        width: 100% !important;
+        border-radius: 14px !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+    }
+
+    .crop-card-thumb {
+        height: 155px !important;
+    }
+    .crop-card.expanded .crop-card-thumb {
+        height: 155px !important;
+    }
+
+    .crop-thumb-title { font-size: 1.15rem !important; }
+    .crop-thumb-badge { font-size: 0.65rem !important; padding: 0.22rem 0.6rem !important; }
+    .crop-card-header { padding: 0.85rem 1rem !important; }
+    .crop-card-name { font-size: 0.97rem !important; }
+    .crop-card-subtitle { font-size: 0.73rem !important; }
+    .crop-seasons { padding: 0.6rem 1rem !important; gap: 6px !important; }
+    .season-chip { font-size: 0.72rem !important; padding: 0.22rem 0.6rem !important; }
+    .crop-card-summary { padding: 0.7rem 1rem 0.9rem !important; font-size: 0.83rem !important; }
+
+    /* Expanded: stays in normal flow, no grid-column span */
+    .crop-card.expanded {
+        grid-column: 1 !important;
+        overflow: visible !important;
+        border-radius: 14px !important;
+    }
+
+    .crop-detail {
+        padding: 1rem 0.85rem !important;
+        overflow: visible !important;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem !important;
+        margin-bottom: 1rem !important;
+    }
+    .detail-panel { padding: 0.85rem !important; border-radius: 10px !important; }
+    .detail-panel-title { font-size: 0.85rem !important; margin-bottom: 0.65rem !important; padding-bottom: 0.45rem !important; }
+    .detail-item { padding: 0.6rem 0.75rem !important; border-radius: 7px !important; }
+    .detail-item strong { font-size: 0.82rem !important; }
+    .detail-item span { font-size: 0.74rem !important; }
+
+    .products-rec { padding: 0.9rem !important; border-radius: 10px !important; margin-bottom: 0.9rem !important; }
+    .products-rec-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scroll-snap-type: x mandatory !important;
+        gap: 0.7rem !important;
+        padding-bottom: 0.5rem !important;
+        scrollbar-width: none !important;
+    }
+    .products-rec-grid::-webkit-scrollbar { display: none; }
+    .rec-card {
+        flex: 0 0 78vw !important;
+        max-width: 255px !important;
+        scroll-snap-align: start !important;
+        padding: 0.8rem !important;
+        border-radius: 9px !important;
+    }
+    .rec-card-type { font-size: 0.72rem !important; margin-bottom: 0.45rem !important; }
+    .product-link-chip { font-size: 0.73rem !important; padding: 0.22rem 0.6rem !important; }
+
+    .best-practices { padding: 0.9rem !important; border-radius: 10px !important; }
+    .best-practices-title { font-size: 0.88rem !important; margin-bottom: 0.65rem !important; }
+    .practices-grid { grid-template-columns: 1fr !important; gap: 0.4rem !important; }
+    .practice-item { padding: 0.55rem 0.7rem !important; font-size: 0.78rem !important; border-radius: 7px !important; }
+    .close-detail-btn { padding: 0.55rem 1.2rem !important; font-size: 0.82rem !important; margin-top: 0.9rem !important; }
+
+    /* =========================================
+       PRODUCTS PAGE
+       ========================================= */
+    .products-layout { flex-direction: column !important; }
+    .products-sidebar { width: 100% !important; }
+    .filter-widget { margin-bottom: 0.5rem !important; }
+    .category-list {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        padding: 0 !important;
+        list-style: none !important;
+    }
+    .category-link {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 5px !important;
+        padding: 6px 12px !important;
+        background: #f0f4f2 !important;
+        border: 2px solid transparent !important;
+        border-radius: 50px !important;
+        font-size: 0.82rem !important;
+        font-weight: 600 !important;
+        color: #2d5a3d !important;
+        text-decoration: none !important;
+        white-space: nowrap !important;
+        -webkit-tap-highlight-color: transparent !important;
+    }
+    .category-link.active { background: #1a472a !important; color: #fff !important; border-color: #1a472a !important; }
+    .category-link .count { background: rgba(0,0,0,0.1) !important; border-radius: 50px !important; padding: 1px 5px !important; font-size: 0.7rem !important; }
+    .products-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+    .product-card img { height: 130px !important; object-fit: cover !important; }
+    .product-info { padding: 0.65rem !important; }
+    .product-name { font-size: 0.86rem !important; line-height: 1.3 !important; }
+    .product-desc { font-size: 0.74rem !important; }
+    .btn-view-details { font-size: 0.76rem !important; padding: 0.48rem 0.6rem !important; }
+    .products-toolbar { flex-wrap: wrap !important; gap: 8px !important; }
+
+    /* Modal full-screen sheet on mobile */
+    .product-detail-modal { padding: 10px !important; align-items: flex-end !important; }
+    .modal-content { border-radius: 16px 16px 0 0 !important; max-height: 92vh !important; }
+    #modalBody { padding: 20px 16px !important; }
+    .modal-grid { grid-template-columns: 1fr !important; gap: 16px !important; }
+    .modal-image { height: 200px !important; }
+    .modal-title { font-size: 1.4rem !important; }
+    .modal-actions { flex-direction: column !important; }
+    .application-grid { grid-template-columns: 1fr !important; }
+
+    /* =========================================
+       DEALER PAGE
+       ========================================= */
+    .dealer-view-tabs {
+        display: flex;
+        background: #fff;
+        border-bottom: 2px solid #e8f5e9;
+        position: sticky;
+        top: 68px;
+        z-index: 300;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .dealer-view-tab {
+        flex: 1;
+        padding: 0.8rem 0.5rem;
+        text-align: center;
+        font-size: 0.87rem;
+        font-weight: 600;
+        color: #777;
+        cursor: pointer;
+        border: none;
+        border-bottom: 3px solid transparent;
+        background: none;
+        font-family: inherit;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .dealer-view-tab.active { color: #1a472a; border-bottom-color: #1a472a; }
+    .dealer-locator-container { display: block !important; }
+    .dealer-sidebar { max-height: none !important; overflow-y: visible !important; padding: 14px !important; }
+    .dealer-map-container { height: 72vw !important; min-height: 260px !important; max-height: 420px !important; }
+    .dealer-sidebar[data-hidden="true"] { display: none !important; }
+    .dealer-map-container[data-hidden="true"] { display: none !important; }
+    .dealer-card { padding: 13px !important; border-radius: 11px !important; }
+    .city-chip { padding: 5px 11px !important; font-size: 0.79rem !important; }
+
+    /* =========================================
+       HERO & GENERAL
+       ========================================= */
+    .hero { padding: 100px 0 60px !important; }
+    .hero-title { font-size: 2rem !important; }
+    .hero-description { font-size: 0.95rem !important; }
+    .hero-buttons { flex-direction: column !important; gap: 12px !important; }
+    .hero-stats { flex-wrap: wrap !important; gap: 20px !important; }
+    .stat-box { flex: 1 0 40% !important; }
+    .stat-box .stat-number { font-size: 1.8rem !important; }
+    .hero-features { display: none !important; }
+    .agriculture-grid { grid-template-columns: 1fr !important; }
+    .section { padding: 50px 0 !important; }
+    .section-title { font-size: 1.7rem !important; }
+    .container { padding: 0 14px !important; }
+    .page-header { padding: 100px 16px 50px !important; }
+    .page-header h1 { font-size: 1.9rem !important; }
+
+    /* =========================================
+       ABOUT & CONTACT
+       ========================================= */
+    .about-grid, .manufacturing-grid { grid-template-columns: 1fr !important; gap: 30px !important; }
+    .image-secondary, .experience-badge { position: relative !important; bottom: auto !important; right: auto !important; left: auto !important; top: auto !important; margin-top: 16px !important; width: 100% !important; }
+    .about-features { grid-template-columns: 1fr !important; }
+    .mv-grid, .stats-grid { grid-template-columns: 1fr 1fr !important; gap: 14px !important; }
+    .cta-box { grid-template-columns: 1fr !important; padding: 28px 18px !important; gap: 24px !important; text-align: center !important; }
+    .contact-info-panel, .contact-form-panel { padding: 28px 18px !important; }
+    .contact-info-panel h2 { font-size: 1.6rem !important; }
+    .form-row { grid-template-columns: 1fr !important; }
+    .footer-grid { grid-template-columns: 1fr !important; gap: 30px !important; }
+    .footer-bottom { flex-direction: column !important; gap: 12px !important; text-align: center !important; }
+
+    /* Crop slider */
+    .swipe-hint-text {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3rem;
+        color: #aaa;
+        font-size: 0.72rem;
+        margin-top: 0.4rem;
+    }
+    .crop-slider-wrapper { cursor: grab !important; }
+    .crop-slider-wrapper.dragging { cursor: grabbing !important; user-select: none !important; }
+}
+
+/* =========================================
+   DESKTOP — hide mobile-only elements
+   ========================================= */
+@media (min-width: 769px) {
+    .mobile-tab-bar      { display: none !important; }
+    .mobile-nav-overlay  { display: none !important; }
+    .nav-drawer-top      { display: none !important; }
+    .nav-drawer-footer   { display: none !important; }
+    .dealer-view-tabs    { display: none !important; }
+    .swipe-hint-text     { display: none !important; }
+}

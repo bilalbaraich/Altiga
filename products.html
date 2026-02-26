@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products | Altiga Agri Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+<style>
+        /* ===== NAVBAR OVERHAUL ===== */
+        .navbar { background: #1a472a !important; box-shadow: 0 2px 20px rgba(0,0,0,0.3) !important; padding: 0 !important; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: stretch; min-height: 68px; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: #ffffff !important; padding: 0.75rem 0; }
+        .logo-icon { width: 42px; height: 42px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .logo-main { font-weight: 800; font-size: 1.15rem; color: #ffffff; line-height: 1.2; }
+        .logo-sub { font-size: 0.72rem; color: rgba(255,255,255,0.75); font-weight: 400; }
+        .nav-menu { display: flex; list-style: none; gap: 0; align-items: stretch; margin: 0; padding: 0; }
+        .nav-menu > li { display: flex; align-items: stretch; }
+        .nav-menu > li > a { display: flex; align-items: center; padding: 0 1.25rem; text-decoration: none; color: rgba(255,255,255,0.85) !important; font-weight: 500; font-size: 0.92rem; transition: all 0.2s ease; border-bottom: 3px solid transparent; white-space: nowrap; }
+        .nav-menu > li > a:hover, .nav-menu > li > a.active { color: #ffffff !important; background: rgba(255,255,255,0.1); border-bottom-color: #d4a574; }
+        .dropdown { position: relative; }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: #1a472a; border-top: 3px solid #d4a574; box-shadow: 0 8px 30px rgba(0,0,0,0.25); border-radius: 0 0 10px 10px; min-width: 200px; list-style: none; padding: 0.5rem 0; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: all 0.2s ease; z-index: 999; }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu li a { display: block; padding: 0.65rem 1.25rem; color: rgba(255,255,255,0.85) !important; text-decoration: none; font-size: 0.9rem; transition: all 0.2s ease; }
+        .dropdown-menu li a:hover { background: rgba(255,255,255,0.1); color: #ffffff !important; padding-left: 1.6rem; }
+        .mobile-toggle { display: none; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 0.5rem 0.75rem; color: white; font-size: 1.2rem; cursor: pointer; align-self: center; }
+/* old mobile nav @media removed — see mobile-improvements.css */
+</style>
+    <link rel="stylesheet" href="mobile-improvements.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><img src="images/Logo/altiga.png" alt="Altiga Logo" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
+                <div class="logo-text">
+                    <span class="logo-main">Altiga Agri</span>
+                    <span class="logo-sub">Solutions (Pvt.) Ltd</span>
+                </div>
+            </a>
+            <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li class="dropdown">
+                    <a href="products.html" class="active">Products <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=insecticides">Insecticides</a></li>
+                        <li><a href="products.html?category=fungicides">Fungicides</a></li>
+                        <li><a href="products.html?category=weedicides">Weedicides</a></li>
+                        <li><a href="products.html?category=fertilizers">Fertilizers</a></li>
+                        <li><a href="products.html?category=micronutrients">Micronutrients</a></li>
+                        <li><a href="products.html?category=adjuvants">Adjuvants</a></li>
+                    </ul>
+                </li>
+                <li><a href="crops.html">Crop Solutions</a></li>
+                <li><a href="dealers.html">Dealer Locator</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Complete Product Catalog</h1>
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Products</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section products-page">
+        <div class="container">
+            <div class="products-layout">
+                <!-- Sidebar Filters -->
+                <aside class="products-sidebar">
+                    <div class="filter-widget">
+                        <h3>Categories</h3>
+                        <ul class="category-list">
+                            <li><a href="products.html" class="category-link active" data-category="all"><span>All Products</span><span class="count" id="count-all">0</span></a></li>
+                            <li><a href="products.html?category=insecticides" class="category-link" data-category="insecticides"><span>Insecticides</span><span class="count" id="count-insecticides">0</span></a></li>
+                            <li><a href="products.html?category=fungicides" class="category-link" data-category="fungicides"><span>Fungicides</span><span class="count" id="count-fungicides">0</span></a></li>
+                            <li><a href="products.html?category=weedicides" class="category-link" data-category="weedicides"><span>Weedicides</span><span class="count" id="count-weedicides">0</span></a></li>
+                            <li><a href="products.html?category=fertilizers" class="category-link" data-category="fertilizers"><span>Fertilizers</span><span class="count" id="count-fertilizers">0</span></a></li>
+                            <li><a href="products.html?category=micronutrients" class="category-link" data-category="micronutrients"><span>Micronutrients</span><span class="count" id="count-micronutrients">0</span></a></li>
+                            <li><a href="products.html?category=adjuvants" class="category-link" data-category="adjuvants"><span>Adjuvants</span><span class="count" id="count-adjuvants">0</span></a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="filter-widget">
+                        <h3>Need Help?</h3>
+                        <div class="help-box">
+                            <i class="fas fa-headset"></i>
+                            <p>Our agricultural experts are ready to help you choose the right products.</p>
+                            <a href="contact.html" class="btn btn-outline btn-sm">Contact Us</a>
+                        </div>
+                    </div>
+                </aside>
+                
+                <!-- Products Grid -->
+                <div class="products-main">
+                    <div class="products-toolbar">
+                        <div class="results-info">Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> products</div>
+                        <div class="sort-options">
+                            <label>Sort by:</label>
+                            <select id="sortSelect">
+                                <option value="featured">Featured</option>
+                                <option value="name-asc">Name: A to Z</option>
+                                <option value="name-desc">Name: Z to A</option>
+                                <option value="category">Category</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="products-grid" id="productsGrid"></div>
+                    
+                    <div id="noResults" class="no-results" style="display: none;">
+                        <i class="fas fa-search"></i>
+                        <p>No products found matching your filters.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="product-detail-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon"><img src="images/Logo/altiga.png" alt="Altiga Logo" style="width:100%;height:100%;object-fit:contain;border-radius:8px;"></div>
+                        <div class="logo-text"><span class="logo-main">Altiga Agri</span><span class="logo-sub">Solutions (Pvt.) Ltd</span></div>
+                    </a>
+                    <p>Leading Pakistan's agricultural transformation with innovative crop protection solutions.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="dealers.html">Dealer Locator</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="products.html?category=insecticides">Insecticides</a></li>
+                        <li><a href="products.html?category=fungicides">Fungicides</a></li>
+                        <li><a href="products.html?category=weedicides">Weedicides</a></li>
+                        <li><a href="products.html?category=fertilizers">Fertilizers</a></li>
+                        <li><a href="products.html?category=micronutrients">Micronutrients</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Eastern Bypass Industrial Zone Plot No 4, Swat House, Quetta, Balochistan</span></li>
+                        <li><i class="fas fa-phone"></i><span>+92 300 9456789</span></li>
+                        <li><i class="fas fa-envelope"></i><span>info@altigaagri.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Altiga Agri Solutions (Pvt.) Ltd. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="product_database.js"></script>
+    <script src="main.js"></script>
+    <script>
+        let allProducts = [];
+        let filteredProducts = [];
+        let currentCategory = 'all';
+        let selectedCrops = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof productDatabase !== 'undefined') {
+                // Flatten all products
+                Object.keys(productDatabase).forEach(category => {
+                    if (Array.isArray(productDatabase[category])) {
+                        productDatabase[category].forEach(product => {
+                            product.category = category;
+                            allProducts.push(product);
+                        });
+                    }
+                });
+
+                // Update category counts
+                updateCategoryCounts();
+
+                // Get category from URL parameter
+                const urlParams = new URLSearchParams(window.location.search);
+                const categoryParam = urlParams.get('category');
+                if (categoryParam) {
+                    currentCategory = categoryParam;
+                    document.querySelector(`[data-category="${categoryParam}"]`).classList.add('active');
+                }
+
+                // Set up event listeners
+                setupEventListeners();
+
+                // Display products
+                applyFilters();
+            }
+        });
+
+        function updateCategoryCounts() {
+            document.getElementById('count-all').textContent = allProducts.length;
+            Object.keys(productDatabase).forEach(category => {
+                const count = Array.isArray(productDatabase[category]) ? productDatabase[category].length : 0;
+                const element = document.getElementById(`count-${category}`);
+                if (element) element.textContent = count;
+            });
+        }
+
+        function setupEventListeners() {
+            // Category filter
+            document.querySelectorAll('.category-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelectorAll('.category-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategory = this.dataset.category;
+                    applyFilters();
+                });
+            });
+
+            // Crop filter
+            document.querySelectorAll('.crop-filter').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    selectedCrops = Array.from(document.querySelectorAll('.crop-filter:checked'))
+                        .map(cb => cb.value);
+                    applyFilters();
+                });
+            });
+
+            // Sort
+            document.getElementById('sortSelect').addEventListener('change', function() {
+                sortProducts(this.value);
+            });
+
+            document.getElementById('productModal').addEventListener('click', function(e) {
+                if (e.target === this) closeModal();
+            });
+        }
+
+        function applyFilters() {
+            if (currentCategory === 'all') {
+                filteredProducts = [...allProducts];
+            } else {
+                filteredProducts = allProducts.filter(p => p.category === currentCategory);
+            }
+
+            if (selectedCrops.length > 0) {
+                filteredProducts = filteredProducts.filter(product => {
+                    return selectedCrops.some(crop => {
+                        const crops = product.crops || [];
+                        return crops.some(c => c.toLowerCase().includes(crop.toLowerCase()));
+                    });
+                });
+            }
+
+            displayProducts(filteredProducts);
+        }
+
+        function displayProducts(products) {
+            const grid = document.getElementById('productsGrid');
+            const noResults = document.getElementById('noResults');
+            grid.innerHTML = '';
+            if (products.length === 0) {
+                noResults.style.display = 'block';
+                document.getElementById('showingCount').textContent = '0';
+                document.getElementById('totalCount').textContent = allProducts.length;
+                return;
+            }
+            noResults.style.display = 'none';
+            const frag = document.createDocumentFragment();
+            products.forEach(function(product) {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                const img = document.createElement('img');
+                img.src = product.image;
+                img.alt = product.name;
+                img.loading = 'lazy';
+                img.onerror = function(){ this.src='https://via.placeholder.com/400x300?text=' + encodeURIComponent(product.name); };
+                const info = document.createElement('div');
+                info.className = 'product-info';
+                info.innerHTML = [
+                    '<span style="color:#2d5a3d;font-size:0.8rem;text-transform:uppercase;font-weight:600;">' + product.category + '</span>',
+                    '<h3 class="product-name">' + product.name + '</h3>',
+                    '<p style="font-weight:500;color:#666;font-size:0.82rem;margin:4px 0;">' + product.technical + '</p>',
+                    '<p style="font-size:0.82rem;color:#555;margin:4px 0;">' + product.description.substring(0,85) + '...</p>',
+                    '<button class="btn-view-details" onclick="openModal(' + product.id + ', this)" data-cat="' + product.category + '">',
+                    '<i class="fas fa-info-circle"></i> View Details</button>'
+                ].join('');
+                card.appendChild(img);
+                card.appendChild(info);
+                frag.appendChild(card);
+            });
+            grid.appendChild(frag);
+            document.getElementById('showingCount').textContent = products.length;
+            document.getElementById('totalCount').textContent = allProducts.length;
+        }
+
+        function sortProducts(sortType) {
+            switch(sortType) {
+                case 'name-asc':
+                    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'name-desc':
+                    filteredProducts.sort((a, b) => b.name.localeCompare(a.name));
+                    break;
+                case 'category':
+                    filteredProducts.sort((a, b) => a.category.localeCompare(b.category));
+                    break;
+            }
+            displayProducts(filteredProducts);
+        }
+
+        function openModal(productId, btnOrCategory) {
+            var category = (typeof btnOrCategory === 'string') ? btnOrCategory : btnOrCategory.getAttribute('data-cat');
+            const product = allProducts.find(p => p.id == productId && p.category === category);
+            if (!product) return;
+
+            const cropsHtml = (product.crops || []).map(c => `<span class="crop-tag">${c}</span>`).join('');
+            const pestsHtml = (product.pests || []).map(p => `<span class="pest-tag">${p}</span>`).join('');
+            const packSize = Array.isArray(product.packSize) ? product.packSize.join(', ') : product.packSize;
+            const formulation = Array.isArray(product.formulation) ? product.formulation.join(', ') : product.formulation;
+
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div class="badge-modal">${product.badge || 'Product'}</div>
+                <h2>${product.name}</h2>
+                <p class="technical-name">Technical: ${product.technical}</p>
+
+                <div class="modal-grid">
+                    <div>
+                        <img src="${product.image}" alt="${product.name}" class="modal-image" onerror="this.src='https://via.placeholder.com/400x300?text=${encodeURIComponent(product.name)}'">
+                    </div>
+                    <div class="modal-info">
+                        <div class="info-section">
+                            <h4><i class="fas fa-info-circle"></i> Product Information</h4>
+                            <p><strong>Category:</strong> ${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</p>
+                            <p><strong>Formulation:</strong> ${formulation}</p>
+                            <p><strong>Pack Size:</strong> ${packSize}</p>
+                            
+                        </div>
+
+                        <div class="info-section">
+                            <h4><i class="fas fa-leaf"></i> Target Crops</h4>
+                            <div class="crops-list">${cropsHtml}</div>
+                        </div>
+
+                        <div class="info-section">
+                            <h4><i class="fas fa-bug"></i> Controls</h4>
+                            <div class="pests-list">${pestsHtml}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4><i class="fas fa-flask"></i> Description</h4>
+                    <p>${product.description}</p>
+                </div>
+
+                <div class="info-section">
+                    <h4><i class="fas fa-syringe"></i> Application & Dosage</h4>
+                    <p><strong>Application:</strong> ${product.application}</p>
+                    <p><strong>Recommended Dosage:</strong> ${product.dosage}</p>
+                </div>
+
+                <div class="info-section">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Safety Instructions</h4>
+                    <p>${product.safety}</p>
+                </div>
+            `;
+
+            document.getElementById('productModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+    <script src="mobile-improvements.js"></script>
+</body>
+</html>
